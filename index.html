@@ -3,397 +3,529 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>Another Year, Still You.</title>
+<title>Another Year, Still You</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --navy:#080e20;
-    --panel:#111b35;
-    --gold:#d9bd83;
-    --cream:#f4ead8;
-    --muted:#b8b5c1;
+    --navy: #080e20;
+    --navy-light: #111b35;
+    --gold: #d9b978;
+    --cream: #f4ead7;
+    --muted: #a9a8b4;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-html {scroll-behavior:smooth}
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-    background:var(--navy);
-    color:var(--cream);
-    font-family:'DM Sans',sans-serif;
-    overflow-x:hidden;
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
 }
 
 #fireworks {
-    position:fixed;
-    inset:0;
-    width:100%;
-    height:100%;
-    pointer-events:none;
-    z-index:0;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
 }
 
-#musicButton {
-    position:fixed;
-    top:20px;
-    right:20px;
-    z-index:30;
-    padding:12px 20px;
-    border:1px solid rgba(217,189,131,.5);
-    border-radius:30px;
-    background:rgba(17,27,53,.9);
-    color:var(--cream);
-    letter-spacing:1px;
-    cursor:pointer;
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 2;
 }
 
-.gold {color:var(--gold)}
-
-h1,h2,h3,.serif {
-    font-family:'Cormorant Garamond',serif;
-    font-weight:500;
+.hidden {
+    display: none !important;
 }
 
-p {
-    color:var(--muted);
-    font-size:15px;
-    line-height:1.9;
+.fade-in {
+    animation: fadeIn 1.2s ease forwards;
 }
 
-/* PASSWORD SCREEN */
+.fade-out {
+    animation: fadeOut 0.9s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-12px);
+        filter: blur(5px);
+    }
+}
+
+/* OPENING */
 
 #intro {
-    position:fixed;
-    inset:0;
-    z-index:20;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:25px;
-    background:rgba(5,10,25,.97);
-    transition:opacity 1s ease,visibility 1s ease;
-}
-
-#intro.hidden {
-    opacity:0;
-    visibility:hidden;
+    text-align: center;
+    min-height: 100vh;
+    flex-direction: column;
 }
 
 .intro-box {
-    width:min(710px,100%);
-    padding:45px 35px;
-    text-align:center;
-    background:var(--panel);
-    border:1px solid rgba(217,189,131,.35);
-    border-radius:22px;
-    box-shadow:0 20px 70px rgba(0,0,0,.25);
+    width: min(650px, 100%);
+    padding: 35px 20px;
+    text-align: center;
 }
 
-.small-heading {
-    color:var(--gold);
-    font-size:11px;
-    letter-spacing:5px;
-    margin-bottom:30px;
+.intro-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 6vw, 48px);
+    letter-spacing: 2px;
+    color: var(--gold);
+    line-height: 1.4;
+    text-transform: uppercase;
 }
 
 #question {
-    font-size:clamp(29px,5vw,43px);
-    line-height:1.2;
-    margin-bottom:30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--cream);
+    margin-bottom: 35px;
 }
 
-#answer {
-    width:100%;
-    padding:17px;
-    background:#080e20;
-    color:white;
-    border:1px solid rgba(217,189,131,.5);
-    border-radius:9px;
-    text-align:center;
-    font-size:19px;
-    letter-spacing:3px;
-    outline:none;
+input {
+    width: min(400px, 90%);
+    padding: 16px 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(217,185,120,0.55);
+    border-radius: 4px;
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+    outline: none;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
 }
 
-#answer:focus {border-color:var(--gold)}
+input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(217,185,120,0.15);
+}
 
-#submit {
-    margin-top:22px;
-    padding:15px 42px;
-    border:0;
-    border-radius:30px;
-    background:var(--gold);
-    color:var(--navy);
-    font-weight:600;
-    letter-spacing:2px;
-    cursor:pointer;
+input::placeholder {
+    color: #888b9b;
+}
+
+button {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 14px 35px;
+    margin-top: 22px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: 0.3s ease;
+    border-radius: 2px;
+}
+
+button:hover {
+    background: #f0d49d;
+    transform: translateY(-2px);
 }
 
 #feedback {
-    min-height:75px;
-    margin-top:25px;
-    color:var(--gold);
-    font-family:'Cormorant Garamond',serif;
-    font-size:25px;
-    line-height:1.4;
+    margin-top: 20px;
+    color: var(--gold);
+    min-height: 25px;
+    font-size: 15px;
 }
 
-#emojiCelebration {
-    position:fixed;
-    inset:0;
-    z-index:25;
-    overflow:hidden;
-    pointer-events:none;
-    display:none;
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(3,7,17,0.92);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
 }
 
-.emoji {
-    position:absolute;
-    bottom:-60px;
-    font-size:35px;
-    animation:rise 4s linear forwards;
+.popup-content {
+    max-width: 550px;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+.popup-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: clamp(32px, 6vw, 48px);
+    margin-bottom: 20px;
+}
+
+.popup-content p {
+    color: var(--cream);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* LAUGHING EMOJIS */
+
+#laughScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.laugh-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 6vw, 55px);
+    color: var(--gold);
+    text-align: center;
+    z-index: 2;
+}
+
+.laugh-emoji {
+    position: absolute;
+    bottom: -60px;
+    font-size: 35px;
+    animation: rise 4s linear forwards;
 }
 
 @keyframes rise {
     to {
-        transform:translateY(-110vh) rotate(360deg);
-        opacity:0;
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
     }
 }
 
-/* WEBSITE */
+/* MAIN WEBSITE */
 
-#website {display:none;position:relative;z-index:1}
-
-section {
-    min-height:85vh;
-    padding:110px 25px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
+#mainWebsite {
+    display: none;
 }
 
-.content {
-    width:min(850px,100%);
-    margin:auto;
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+    z-index: 2;
 }
 
 .eyebrow {
-    color:var(--gold);
-    font-size:11px;
-    letter-spacing:5px;
-    text-transform:uppercase;
-    margin-bottom:25px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
 }
 
-h1 {
-    font-size:clamp(60px,11vw,110px);
-    line-height:.95;
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 10vw, 105px);
+    line-height: 1;
+    font-weight: 400;
+    color: var(--cream);
 }
 
-h2 {
-    font-size:clamp(42px,7vw,68px);
-    line-height:1.1;
-    margin-bottom:25px;
+.hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-subtitle {
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 35px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+section {
+    min-height: 75vh;
+    padding: 100px 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.section-content {
+    width: min(850px, 100%);
+    text-align: center;
+}
+
+.section-number {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+.section-text {
+    color: #c5c3ca;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 680px;
+    margin: auto;
+}
+
+.gold {
+    color: var(--gold);
 }
 
 .divider {
-    width:65px;
-    height:1px;
-    background:var(--gold);
-    margin:30px auto;
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin: 35px auto;
 }
 
-.scroll-note {
-    margin-top:55px;
-    color:var(--gold);
-    font-size:10px;
-    letter-spacing:4px;
-    animation:pulse 2s infinite;
+/* TIMELINE */
+
+.timeline {
+    max-width: 650px;
+    margin: 50px auto 0;
+    text-align: left;
+    border-left: 1px solid rgba(217,185,120,0.45);
+    padding-left: 35px;
 }
 
-@keyframes pulse {50%{opacity:.4}}
+.timeline-item {
+    position: relative;
+    margin-bottom: 65px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -41px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 15px rgba(217,185,120,0.5);
+}
+
+.timeline-date {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+}
+
+.timeline-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.timeline-item p {
+    color: #bbb9c3;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* LETTER */
+
+.letter-card {
+    background: linear-gradient(145deg, #18223b, #10192f);
+    border: 1px solid rgba(217,185,120,0.3);
+    padding: clamp(30px, 6vw, 65px);
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.2);
+}
+
+.letter-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.9;
+    color: var(--cream);
+    text-align: left;
+}
+
+.letter-card .letter-sign {
+    text-align: right;
+    color: var(--gold);
+    margin-top: 30px;
+    font-style: italic;
+}
+
+/* QUOTE */
 
 .quote-box {
-    margin-top:35px;
-    padding:35px;
-    background:rgba(17,27,53,.7);
-    border:1px solid rgba(217,189,131,.3);
-    border-radius:12px;
+    border-top: 1px solid rgba(217,185,120,0.4);
+    border-bottom: 1px solid rgba(217,185,120,0.4);
+    padding: 40px 20px;
+    margin: 35px auto;
+    max-width: 700px;
 }
 
 .quote-box p {
-    color:var(--cream);
-    font-family:'Cormorant Garamond',serif;
-    font-size:clamp(22px,4vw,29px);
-    line-height:1.6;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.7;
+    color: var(--cream);
 }
 
-.quote-time {
-    margin-top:25px;
-    color:var(--gold);
-    font-size:11px;
-    letter-spacing:3px;
+/* FINAL */
+
+.final-section {
+    min-height: 100vh;
+    flex-direction: column;
 }
 
-.symbols {
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:20px;
-    margin-top:40px;
+.final-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(50px, 9vw, 90px);
+    color: var(--gold);
+    font-weight: 400;
 }
 
-.symbol {
-    width:165px;
-    padding:25px 15px;
-    border:1px solid rgba(217,189,131,.3);
-    border-radius:12px;
-    background:rgba(17,27,53,.7);
+.final-text {
+    max-width: 600px;
+    color: #c5c3ca;
+    line-height: 2;
+    font-size: 15px;
+    margin: 30px auto;
 }
 
-.symbol span {
-    display:block;
-    color:var(--gold);
-    font-family:'Cormorant Garamond',serif;
-    font-size:37px;
-    margin-bottom:10px;
+.last-button {
+    margin-top: 30px;
 }
 
-/* ENVELOPE */
-
-.envelope-area {margin-top:45px}
-
-.envelope {
-    position:relative;
-    width:min(330px,85vw);
-    height:210px;
-    margin:auto;
-    background:#b9a27d;
-    border-radius:5px;
-    cursor:pointer;
-    box-shadow:0 15px 45px rgba(0,0,0,.3);
+#lastSurprise {
+    margin-top: 40px;
+    max-width: 600px;
+    animation: fadeIn 1s ease;
 }
 
-.envelope:before {
-    content:"";
-    position:absolute;
-    inset:0;
-    background:#d3bd96;
-    clip-path:polygon(0 0,50% 58%,100% 0);
-    z-index:2;
-    transform-origin:top;
-    transition:transform .7s;
+#lastSurprise h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 40px;
+    margin-bottom: 20px;
 }
 
-.envelope.open:before {transform:rotateX(180deg)}
-
-.envelope:after {
-    content:"OPEN ME";
-    position:absolute;
-    bottom:35px;
-    left:0;
-    right:0;
-    color:#182039;
-    text-align:center;
-    font-size:12px;
-    letter-spacing:4px;
-}
-
-.letter {
-    display:none;
-    max-width:650px;
-    margin:35px auto 0;
-    padding:35px;
-    background:#f0e5d1;
-    color:#26304a;
-    text-align:left;
-    border-radius:5px;
-    animation:appear 1s ease;
-}
-
-.letter h2 {color:#8a7049;font-size:40px}
-
-.letter p {
-    color:#384052;
-    font-family:'Cormorant Garamond',serif;
-    font-size:21px;
-    margin-bottom:18px;
-}
-
-.signoff {color:#8a7049!important;margin-top:25px}
-
-/* FINAL BUTTON */
-
-.final-button {
-    margin-top:35px;
-    padding:17px 30px;
-    border:1px solid var(--gold);
-    border-radius:30px;
-    background:transparent;
-    color:var(--gold);
-    letter-spacing:2px;
-    cursor:pointer;
-}
-
-.final-button:hover {
-    background:var(--gold);
-    color:var(--navy);
-}
-
-#finalMessage {
-    display:none;
-    max-width:600px;
-    margin:45px auto 0;
-}
-
-#finalMessage p {
-    color:var(--cream);
-    font-family:'Cormorant Garamond',serif;
-    font-size:27px;
+#lastSurprise p {
+    line-height: 2;
+    color: var(--cream);
 }
 
 footer {
-    padding:45px 20px;
-    text-align:center;
-    border-top:1px solid rgba(217,189,131,.15);
+    padding: 40px 20px;
+    text-align: center;
+    color: #777d90;
+    font-size: 11px;
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 2;
 }
 
-footer p {
-    color:var(--gold);
-    font-size:11px;
-    letter-spacing:3px;
+#musicButton {
+    position: fixed;
+    z-index: 30;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(217,185,120,0.95);
+    padding: 12px 17px;
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 1px;
 }
-
-/* REVEALS */
 
 .reveal {
-    opacity:0;
-    transform:translateY(35px);
-    transition:opacity 1s ease,transform 1s ease;
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1.1s ease, transform 1.1s ease;
 }
 
 .reveal.visible {
-    opacity:1;
-    transform:translateY(0);
-}
-
-@keyframes appear {
-    from {opacity:0;transform:translateY(20px)}
-    to {opacity:1;transform:translateY(0)}
+    opacity: 1;
+    transform: translateY(0);
 }
 
 @media(max-width:600px) {
-    section {padding:90px 22px;min-height:75vh}
-    .intro-box {padding:35px 20px}
-    .quote-box {padding:25px 18px}
-    .symbol {width:135px}
+    .timeline {
+        padding-left: 25px;
+    }
+
+    .timeline-item::before {
+        left: -31px;
+    }
+
+    .letter-card p {
+        font-size: 19px;
+    }
 }
 </style>
 </head>
@@ -402,549 +534,1065 @@ footer p {
 
 <canvas id="fireworks"></canvas>
 
-<button id="musicButton" onclick="toggleMusic()">♫ PLAY MUSIC</button>
-
-<audio id="music" loop>
+<audio id="backgroundMusic" loop>
     <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<!-- FIRST SCREEN: THE FIRST QUESTION -->
+<button id="musicButton" onclick="toggleMusic()">♫ PLAY MUSIC</button>
 
-<div id="intro">
+<!-- OPENING SCREEN -->
+
+<div id="intro" class="screen">
+
     <div class="intro-box">
 
-        <div class="small-heading">A LITTLE SOMETHING FOR YOU</div>
+        <!-- FIRST MESSAGE -->
+        <div id="openingOne" class="intro-message">
+            A LITTLE SOMETHING FOR YOU
+        </div>
 
-        <h2 id="question">
-            Who is the prettiest girl alive in the entire universe?
-        </h2>
+        <!-- SECOND MESSAGE -->
+        <div id="openingTwo" class="intro-message hidden">
+            But first, answer me something...
+        </div>
 
-        <input
-            id="answer"
-            type="text"
-            placeholder="TYPE YOUR ANSWER"
-            autocomplete="off"
-        >
+        <!-- FIRST QUESTION -->
+        <div id="questionArea" class="hidden">
 
-        <br>
+            <h2 id="question">
+                Who is the prettiest girl alive in the entire universe?
+            </h2>
 
-        <button id="submit" onclick="checkAnswer()">ENTER</button>
+            <input
+                id="answer"
+                type="text"
+                placeholder="Your answer..."
+                autocomplete="off"
+            >
 
-        <div id="feedback"></div>
+            <br>
 
+            <button id="submit" onclick="checkAnswer()">ENTER</button>
+
+            <div id="feedback"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- POPUP -->
+
+<div id="popup" class="popup hidden">
+    <div class="popup-content">
+        <h2 id="popupTitle"></h2>
+        <p id="popupText"></p>
+        <button onclick="closePopup()">CONTINUE</button>
     </div>
 </div>
 
-<div id="emojiCelebration"></div>
+<!-- LAUGHING EMOJI SCREEN -->
+
+<div id="laughScreen" class="hidden">
+    <div class="laugh-title">Okay, enough questions. 😂</div>
+</div>
 
 <!-- MAIN WEBSITE -->
 
-<div id="website">
+<div id="mainWebsite">
 
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">A Little Time Capsule · 2026</div>
-        <h1>Another Year,<br><span class="gold">Still You.</span></h1>
-        <div class="divider"></div>
-        <p>A year full of unexpected beginnings, little promises, unforgettable moments and memories that deserve their own little place in time.</p>
-        <p style="margin-top:20px">And somehow, through all of it, here we are.</p>
-        <div class="scroll-note">SCROLL DOWN TO BEGIN ↓</div>
-    </div>
-</section>
+    <div class="hero">
 
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">Chapter One</div>
-        <h2>It Started With <span class="gold">A Meeting.</span></h2>
-        <p>7–8 April 2026. Two days that became the beginning of a story neither of us could have fully imagined.</p>
-        <div class="divider"></div>
-        <p>Looking back, it is strange how an ordinary day can become something you remember so clearly. Some dates simply refuse to become ordinary again.</p>
-    </div>
-</section>
+        <div class="eyebrow">A LITTLE TIME CAPSULE OF 2026</div>
 
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">19 April 2026 · 12:49 AM</div>
-        <h2>The <span class="gold">Answer.</span></h2>
-        <p>I asked you why I should marry you. And you gave me an answer that deserves to stay here.</p>
-        <div class="quote-box">
-            <p>"There is no reason to choose me as a life partner, but I can assure you that if you choose me, you won't regret. I'm the combination of love and joyfulness, where you never get a chance to get bored of yourself, and every day will be a new starting day, where all efforts and loving things will be the same and..."</p>
-            <div class="quote-time">19 APRIL · 12:49 AM</div>
-        </div>
-        <p style="margin-top:25px">And then came that little Korean finger-heart. ♡</p>
-    </div>
-</section>
+        <h1>
+            Another Year,<br>
+            <span>Still You.</span>
+        </h1>
 
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">19 April 2026 · 3:49 AM</div>
-        <h2>The Sleepy <span class="gold">Conversation.</span></h2>
-        <p>A sleepy voice, a little pacing around, and a surprise that almost got revealed before its time.</p>
-        <div class="divider"></div>
-        <p>You were so sleepy that you were practically talking in your sleep. You mentioned a surprise, then caught yourself and scolded yourself for almost telling me.</p>
-        <p style="margin-top:20px">And somewhere in that conversation, you told me that I could depend on you too.</p>
-        <div class="quote-box">
-            <p>"আমি তুমি তোমার পাপার উপর যেভাবে নির্ভরশীল, আমার উপরও ওভাবেই হইয়ো, পুরোপুরি না হলেও।"</p>
-            <div class="quote-time">3:49 AM · A LITTLE PROMISE</div>
-        </div>
-    </div>
-</section>
+        <p class="hero-subtitle">
+            01 → ∞
+        </p>
 
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">April 2026</div>
-        <h2>Little Things, <span class="gold">Big Memories.</span></h2>
-        <p>The first moments of closeness. The nervousness. The little details that somehow stayed with us.</p>
-        <div class="divider"></div>
-        <p>Not every memory needs a long explanation. Some moments are special simply because they happened.</p>
-    </div>
-</section>
-
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">28 May 2026 · Eid-ul-Adha</div>
-        <h2>The <span class="gold">Balcony Moment.</span></h2>
-        <p>We couldn't meet that day because of family circumstances. But apparently, that wasn't going to stop you from finding a way to see me.</p>
-        <div class="quote-box">
-            <p>"তোমার বাসাটা দেখতে এমন কেন?"</p>
-        </div>
-        <p style="margin-top:25px">I rushed to the balcony, and there you were. Tired, but still there, just because you wanted to see me.</p>
-        <p style="margin-top:20px">It was a small moment, but it meant so much.</p>
-    </div>
-</section>
-
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">3 December 2026</div>
-        <h2>A Promise <span class="gold">Taking Shape.</span></h2>
-        <p>The day you got your job. And the day you took another important step towards the future we had talked about.</p>
-        <div class="divider"></div>
-        <p>You arranged for our families to meet. You spoke to my father. Both families finally met, and things began falling into place.</p>
-        <p style="margin-top:20px">Some promises are not just spoken. They are followed by actions.</p>
-    </div>
-</section>
-
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">13 December 2026</div>
-        <h2>Something Made <span class="gold">By Hand.</span></h2>
-        <p>Before you left for your posting in Barisal, there was something I wanted you to have.</p>
-        <div class="divider"></div>
-        <p>A muffler. Made by me, with yarn, stitch by stitch. I couldn't hand it to you myself, so I arranged for it to be delivered.</p>
-        <p style="margin-top:20px">I sent a letter with it, too.</p>
-        <p style="margin-top:20px">And then came your call. Your happy tears. You told me it was the best thing you had ever received and that you would cherish it forever.</p>
-        <p style="margin-top:25px;color:var(--gold)">I hope it reminds you of home, even when you're far away.</p>
-    </div>
-</section>
-
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">A Very Important Detail</div>
-        <h2>One Plate. <span class="gold">One Cup.</span></h2>
-        <p>You once said something about sharing one plate, one cup and one spoon.</p>
-        <div class="symbols">
-            <div class="symbol"><span>01</span>One plate</div>
-            <div class="symbol"><span>02</span>One cup</div>
-            <div class="symbol"><span>03</span>One spoon</div>
-        </div>
-        <p style="margin-top:35px">Somehow, the simplest little things can say so much about the future.</p>
-    </div>
-</section>
-
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">A Letter For You</div>
-        <h2>Open When <span class="gold">You're Ready.</span></h2>
-        <p>There's something here that I wanted you to read.</p>
-
-        <div class="envelope-area">
-            <div class="envelope" id="envelope" onclick="openLetter()"></div>
+        <div class="scroll-hint">
+            SCROLL TO BEGIN ↓
         </div>
 
-        <div class="letter" id="letter">
-            <h2>To you,</h2>
-            <p>If I had to choose one thing to remember about this year, I don't think I could choose just one.</p>
-            <p>I would remember the beginning, the conversations, the unexpected moments, the promises, and all those little things that became important without us even noticing.</p>
-            <p>I would remember how a sleepy conversation could become a memory, how a balcony could become a place worth remembering, and how something made by hand could carry so much meaning.</p>
-            <p>Thank you for taking steps towards the future we have talked about. Thank you for the effort, the patience, and the memories.</p>
-            <p>We won't know everything that the next year holds. There will be busy days, distance, responsibilities and plenty of things to figure out.</p>
-            <p>But I hope we keep making room for the little things: our conversations, our laughter, our shared meals, and the moments that make ordinary days memorable.</p>
-            <p>Here's to another year of growing, learning, understanding and making more memories.</p>
-            <p class="signoff">With love,<br>Nameera</p>
-        </div>
     </div>
-</section>
 
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">01 → ∞</div>
-        <h2>And The Story <span class="gold">Continues.</span></h2>
-        <p>2026 gave us a beginning. The next chapters are still unwritten.</p>
-        <div class="divider"></div>
-        <p>Here's to all the conversations we haven't had, the places we haven't visited, the memories we haven't made and the little things still waiting to become our favourite stories.</p>
-    </div>
-</section>
+    <!-- INTRODUCTION -->
 
-<section>
-    <div class="content reveal">
-        <div class="eyebrow">Wait...</div>
-        <h2>One Last <span class="gold">Thing.</span></h2>
-        <p>You thought that was everything?</p>
-        <button class="final-button" onclick="showFinalMessage()">WAIT... ONE LAST THING</button>
+    <section>
+        <div class="section-content reveal">
 
-        <div id="finalMessage">
+            <div class="section-number">01 — THE BEGINNING</div>
+
+            <h2 class="section-title">
+                It started with <span class="gold">you.</span>
+            </h2>
+
+            <p class="section-text">
+                If someone had told me that a few ordinary days in April
+                would become some of the most unforgettable memories of my
+                life, I probably wouldn't have believed them.
+                <br><br>
+                But then came April. And then came you.
+                <br><br>
+                And somehow, the year became a collection of moments
+                I never want to forget.
+            </p>
+
             <div class="divider"></div>
-            <p>There's actually one more surprise on the way.</p>
-            <p style="margin-top:20px">It got a little delayed, so it might take another day or two to reach you.</p>
-            <p style="margin-top:20px;color:var(--gold)">Some surprises are worth waiting for.</p>
-            <p style="margin-top:35px;font-size:20px">Happy New Year. Here's to another year, still you.</p>
-        </div>
-    </div>
-</section>
 
-<footer>
-    <p>ANOTHER YEAR, STILL YOU · 2026 → ∞</p>
-</footer>
+            <p class="section-text gold">
+                7–8 April 2026
+            </p>
+
+            <p class="section-text">
+                The days we first met. A beginning neither of us knew
+                would mean so much.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+
+    <section>
+        <div class="section-content reveal">
+
+            <div class="section-number">02 — OUR LITTLE TIMELINE</div>
+
+            <h2 class="section-title">
+                A year made of <span class="gold">moments.</span>
+            </h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-date">7–8 APRIL 2026</div>
+                    <h3>The First Meeting</h3>
+                    <p>
+                        The beginning of something neither of us could
+                        have fully imagined.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">19 APRIL 2026 · 12:49 AM</div>
+                    <h3>Your Letter</h3>
+                    <p>
+                        I asked you why I should marry you.
+                        And you gave me an answer I still remember.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">19 APRIL 2026 · 3:49 AM</div>
+                    <h3>The Sleepy Conversation</h3>
+                    <p>
+                        You were sleepy, walking around, almost revealing
+                        a surprise, and then scolding yourself for
+                        almost telling me.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">APRIL 2026</div>
+                    <h3>Getting Closer</h3>
+                    <p>
+                        The first hand-holding, the first hug, and
+                        those little moments that became special.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">28 MAY 2026 · EID-UL-ADHA</div>
+                    <h3>The Balcony Moment</h3>
+                    <p>
+                        We couldn't meet that day. But you came all the
+                        way just to see my house and hear my voice.
+                        <br><br>
+                        And when you called and asked,
+                        "তোমার বাসাটা দেখতে এমন কেন?"
+                        I rushed to the balcony.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">3 DECEMBER 2026</div>
+                    <h3>A Promise Becoming Real</h3>
+                    <p>
+                        Your job, the conversations between our families,
+                        and the day everything started becoming real.
+                        You did what you promised you would do.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">13 DECEMBER 2026</div>
+                    <h3>A Little Something Made by Hand</h3>
+                    <p>
+                        Before you left for Barisal, I made you something
+                        with my own hands.
+                        <br><br>
+                        A muffler, made with yarn, and a letter.
+                        I couldn't hand it to you myself, so I arranged
+                        for it to reach you.
+                        <br><br>
+                        And then came that phone call.
+                        Your happy tears, your words, and the way you
+                        said you would cherish it forever.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- THE LETTER -->
+
+    <section>
+        <div class="section-content reveal">
+
+            <div class="section-number">03 — THE WORDS I REMEMBER</div>
+
+            <h2 class="section-title">
+                12:49 AM. <span class="gold">19 April.</span>
+            </h2>
+
+            <div class="letter-card">
+
+                <p>
+                    You once told me:
+                    <br><br>
+
+                    "There is no reason to choose me as a life partner,
+                    but I can assure you that if you choose me,
+                    you won't regret.
+                    <br><br>
+
+                    I'm the combination of love and joyfulness,
+                    where you never get a chance to get bored of yourself,
+                    and every day will be a new starting day,
+                    where all efforts and loving things will be the same and...
+                    <br><br>
+
+                    When I second time see you, I will play games with you.
+                    I will mock people with you.
+                    Together can do any kind of crime.
+                    <br><br>
+
+                    Also, most important thing is there will be one plate,
+                    one cup and one spoon for us.
+                    I think you can understand what I mean."
+                </p>
+
+                <div class="letter-sign">
+                    And yes, I understood.
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="section-text">
+                And that little Korean finger-heart you sent with it.
+                I remember that too.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- THE SLEEPY CONVERSATION -->
+
+    <section>
+        <div class="section-content reveal">
+
+            <div class="section-number">04 — 3:49 AM</div>
+
+            <h2 class="section-title">
+                The things you say when you're <span class="gold">sleepy.</span>
+            </h2>
+
+            <div class="quote-box">
+
+                <p>
+                    "আমি আমার পাপার উপর অনেক ডিপেন্ডেড।"
+                </p>
+
+            </div>
+
+            <div class="quote-box">
+
+                <p>
+                    "আমি তুমি তোমার পাপার উপর যেভাবে নির্ভরশীল,
+                    আমার উপরও ওভাবেই হইয়ো, পুরোপুরি না হলেও।"
+                </p>
+
+            </div>
+
+            <p class="section-text">
+                You were half asleep, talking, walking around,
+                and almost giving away your surprise.
+                <br><br>
+                Somehow, even an ordinary sleepy conversation
+                became a memory worth keeping.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- ONE PLATE -->
+
+    <section>
+        <div class="section-content reveal">
+
+            <div class="section-number">05 — A LITTLE PROMISE</div>
+
+            <h2 class="section-title">
+                One plate.<br>
+                One cup.<br>
+                <span class="gold">One spoon.</span>
+            </h2>
+
+            <p class="section-text">
+                You know what?
+                <br><br>
+                Out of all the things you said in that letter,
+                this tiny detail might be one of my favourites.
+                <br><br>
+                Not because it was something extraordinary.
+                But because it was such a simple picture of the
+                little everyday things we could share.
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="section-text gold">
+                Maybe the smallest things become the biggest memories.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- BALCONY -->
+
+    <section>
+        <div class="section-content reveal">
+
+            <div class="section-number">06 — 28 MAY 2026</div>
+
+            <h2 class="section-title">
+                The balcony <span class="gold">moment.</span>
+            </h2>
+
+            <p class="section-text">
+                We couldn't meet on Eid.
+                <br><br>
+                But you still came outside my house at night.
+                You called me and asked why my house looked like that.
+                <br><br>
+                And I rushed to the balcony.
+                <br><br>
+                You were tired, but you had come just to see me.
+                <br><br>
+                Maybe you don't even realise how much that
+                little moment means to me.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- MUFFLER -->
+
+    <section>
+        <div class="section-content reveal">
+
+            <div class="section-number">07 — 13 DECEMBER 2026</div>
+
+            <h2 class="section-title">
+                Made with <span class="gold">my own hands.</span>
+            </h2>
+
+            <p class="section-text">
+                Before you left for Barisal, I wanted you to carry
+                something with you.
+                <br><br>
+                So I made you a muffler.
+                Not something bought from a shop.
+                Something I made myself, stitch by stitch, with yarn.
+                <br><br>
+                I also sent you a letter.
+                I couldn't give them to you personally,
+                but I made sure they reached you.
+                <br><br>
+                And then you called.
+                <br><br>
+                You were crying happy tears.
+                You told me it was the best thing you had ever received
+                and that you would cherish it forever.
+                <br><br>
+                I hope you know that I meant every little bit of it.
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="section-text gold">
+                Some gifts are made with hands.
+                Some are made with the heart.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- DECEMBER 3 -->
+
+    <section>
+        <div class="section-content reveal">
+
+            <div class="section-number">08 — 3 DECEMBER 2026</div>
+
+            <h2 class="section-title">
+                The day things <span class="gold">changed.</span>
+            </h2>
+
+            <p class="section-text">
+                Your job.
+                <br><br>
+                The conversations with your family.
+                The conversation with my father.
+                Our families meeting.
+                <br><br>
+                It was more than just another date on the calendar.
+                It was a day when so many things we had talked about
+                started becoming real.
+                <br><br>
+                You made sure to do what you had promised.
+                And I won't forget that.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- DIGITAL LETTER -->
+
+    <section>
+        <div class="section-content reveal">
+
+            <div class="section-number">09 — A LETTER FOR YOU</div>
+
+            <h2 class="section-title">
+                If I could put this year into <span class="gold">words.</span>
+            </h2>
+
+            <div class="letter-card">
+
+                <p>
+                    Dear you,
+                    <br><br>
+
+                    I don't think I could ever fit everything this year
+                    meant to me into one letter.
+                    <br><br>
+
+                    There were conversations, little jokes, unexpected
+                    surprises, sleepy calls, moments of missing each other,
+                    and memories that I wish I could pause and revisit.
+                    <br><br>
+
+                    I remember how this all started.
+                    I remember the letter you wrote.
+                    I remember the balcony.
+                    I remember the things you promised.
+                    And I remember the day those promises started
+                    becoming part of our reality.
+                    <br><br>
+
+                    I hope we never stop appreciating the little things.
+                    The ordinary conversations.
+                    The silly jokes.
+                    The shared meals.
+                    The small gestures that say more than a thousand words.
+                    <br><br>
+
+                    Thank you for being part of my 2026.
+                    Thank you for making so many ordinary days memorable.
+                    <br><br>
+
+                    And whatever the next year brings,
+                    I hope we keep making memories worth remembering.
+                    <br><br>
+
+                    Here's to everything we've experienced,
+                    everything we're still learning,
+                    and everything that is yet to come.
+                </p>
+
+                <div class="letter-sign">
+                    Another year, still you.
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FINAL -->
+
+    <section class="final-section">
+        <div class="section-content reveal">
+
+            <div class="section-number">10 — AND THE STORY CONTINUES</div>
+
+            <h2 class="final-title">
+                01 → ∞
+            </h2>
+
+            <p class="final-text">
+                2026 gave us a beginning.
+                <br><br>
+                A collection of memories, promises, laughter,
+                unexpected moments, and little things that
+                became important.
+                <br><br>
+                And now, we're stepping into another year.
+                <br><br>
+                Another year of growing, learning, understanding,
+                and creating memories.
+                <br><br>
+                Another year, still you.
+            </p>
+
+            <button class="last-button" onclick="showLastSurprise()">
+                WAIT... ONE LAST THING
+            </button>
+
+            <div id="lastSurprise" class="hidden">
+
+                <h2>There's one more surprise.</h2>
+
+                <p>
+                    It's not here just yet.
+                    <br><br>
+                    It's taking a little longer than expected,
+                    but it should reach you in a day or two.
+                    <br><br>
+                    So consider this a little warning:
+                    something else is on its way.
+                    <br><br>
+                    Until then, keep this little memory of 2026.
+                </p>
+
+                <div class="divider"></div>
+
+                <p class="gold">
+                    Happy New Year. ❤️
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        ANOTHER YEAR, STILL YOU · 2026 → ∞
+    </footer>
 
 </div>
 
 <script>
 
-/* FORCE THE FIRST QUESTION TO LOAD */
+/* OPENING SEQUENCE */
 
-const questions = [
-    "Who is the prettiest girl alive in the entire universe?",
-    "Who is the luckiest guy in the world?",
-    "Who is that?",
-    "Who loves more?",
-    "Who is the BOKACHODA?"
-];
+const openingOne = document.getElementById("openingOne");
+const openingTwo = document.getElementById("openingTwo");
+const questionArea = document.getElementById("questionArea");
 
-let currentQuestion = 0;
-let loveStep = 0;
+function startOpeningSequence() {
 
-const questionElement = document.getElementById("question");
-const answerInput = document.getElementById("answer");
-const feedback = document.getElementById("feedback");
+    // First message is already visible.
 
-function initialiseOpeningScreen() {
-    currentQuestion = 0;
-    loveStep = 0;
-    questionElement.textContent = questions[0];
-    answerInput.value = "";
-    feedback.textContent = "";
+    setTimeout(() => {
+
+        openingOne.classList.add("fade-out");
+
+        setTimeout(() => {
+
+            openingOne.classList.add("hidden");
+            openingOne.classList.remove("fade-out");
+
+            openingTwo.classList.remove("hidden");
+            openingTwo.classList.add("fade-in");
+
+        }, 900);
+
+    }, 3000);
+
+    // Show the first question after another 3 seconds.
+
+    setTimeout(() => {
+
+        openingTwo.classList.add("fade-out");
+
+        setTimeout(() => {
+
+            openingTwo.classList.add("hidden");
+            openingTwo.classList.remove("fade-out");
+
+            questionArea.classList.remove("hidden");
+            questionArea.classList.add("fade-in");
+
+            document.getElementById("answer").focus();
+
+        }, 900);
+
+    }, 6000);
+
 }
 
-initialiseOpeningScreen();
+window.addEventListener("load", startOpeningSequence);
+
+
+/* QUESTION SYSTEM */
+
+let questionNumber = 1;
+
+const answerInput = document.getElementById("answer");
 
 answerInput.addEventListener("input", function() {
     this.value = this.value.toUpperCase();
 });
 
 answerInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") checkAnswer();
+    if (event.key === "Enter") {
+        checkAnswer();
+    }
 });
-
-function displayQuestion(number) {
-    currentQuestion = number;
-    questionElement.textContent = questions[number];
-    answerInput.value = "";
-    feedback.textContent = "";
-    answerInput.focus();
-}
 
 function checkAnswer() {
 
-    const value = answerInput.value.trim().toUpperCase();
+    const answer = answerInput.value.trim().toUpperCase();
 
-    if (!value) {
-        feedback.textContent = "Type your answer first.";
+    if (answer === "") {
+        document.getElementById("feedback").textContent =
+            "You need to type something first.";
         return;
     }
 
-    if (currentQuestion === 0) {
+    if (questionNumber === 1) {
 
-        if (value === "NAMEERA") {
-            feedback.textContent = "DAMN RIGHT. I AM.";
-            answerInput.value = "";
-            setTimeout(() => displayQuestion(1), 1800);
+        if (answer === "NAMEERA") {
+
+            showPopup(
+                "DAMN RIGHT. I AM.",
+                "At least you got the first one right."
+            );
+
+            questionNumber = 2;
+
         } else {
-            feedback.textContent = "Hmm... try again.";
-            answerInput.value = "";
+            wrongAnswer();
         }
 
-        return;
-    }
+    } else if (questionNumber === 2) {
 
-    if (currentQuestion === 1) {
+        if (answer === "MAHI") {
 
-        if (value === "MAHI") {
-            feedback.textContent =
-                "Nope, that's what you are to the world. Who is it in Nameera's world?";
+            showPopup(
+                "NOPE.",
+                "That's what you are to the world. Who is it in Nameera's world?"
+            );
 
-            answerInput.value = "";
+            questionNumber = 21;
 
-            setTimeout(() => displayQuestion(2), 2500);
+        } else if (answer === "JANU" && questionNumber === 21) {
+
+            showPopup(
+                "BINGO!",
+                "Now we're talking."
+            );
+
+            questionNumber = 3;
+
+        } else if (answer === "JANU") {
+
+            wrongAnswer();
+
         } else {
-            feedback.textContent = "Hmm... try again.";
-            answerInput.value = "";
+
+            wrongAnswer();
+
         }
 
-        return;
-    }
+    } else if (questionNumber === 3) {
 
-    if (currentQuestion === 2) {
+        showPopup(
+            "THINK AGAIN.",
+            "There's never a winner on this. Who loves more? It is the actions, will, and effort we both put into expressing love and making each other feel loved."
+        );
 
-        if (value === "JANU") {
-            feedback.textContent = "BINGO!";
-            answerInput.value = "";
-            setTimeout(() => displayQuestion(3), 1800);
+        questionNumber = 4;
+
+    } else if (questionNumber === 4) {
+
+        if (answer === "MAHI") {
+
+            showPopup(
+                "HAHAHAHA! EXACTLY.",
+                "You knew the answer. No further explanation needed. 😂"
+            );
+
+            questionNumber = 5;
+
         } else {
-            feedback.textContent = "Not quite. Try again.";
-            answerInput.value = "";
-        }
 
-        return;
-    }
+            wrongAnswer();
 
-    if (currentQuestion === 3) {
-
-        if (loveStep === 0) {
-
-            if (value === "MAHI") {
-                feedback.textContent = "WRONG. TRY AGAIN.";
-                loveStep = 1;
-            } else {
-                feedback.textContent = "Try again.";
-            }
-
-            answerInput.value = "";
-            return;
-        }
-
-        if (loveStep === 1) {
-
-            if (value === "NAMEERA") {
-                feedback.textContent = "WRONG AGAIN.";
-                loveStep = 2;
-            } else {
-                feedback.textContent = "Try again.";
-            }
-
-            answerInput.value = "";
-            return;
-        }
-
-        feedback.textContent =
-            "There's never a winner on this. Who loves more? It is the actions and will and effort we both put into expressing and making each other feel loved.";
-
-        answerInput.value = "";
-        loveStep = 0;
-
-        setTimeout(() => displayQuestion(4), 4500);
-
-        return;
-    }
-
-    if (currentQuestion === 4) {
-
-        if (value === "MAHI") {
-            feedback.textContent = "HAHAHAHA. YOU KNOW IT!";
-            answerInput.value = "";
-            setTimeout(startCelebration, 1800);
-        } else {
-            feedback.textContent = "Hmm... try again.";
-            answerInput.value = "";
         }
 
     }
+
+    answerInput.value = "";
 }
 
-/* CELEBRATION */
+function wrongAnswer() {
 
-function startCelebration() {
+    document.getElementById("feedback").textContent =
+        "Nope. Try again. 😂";
 
-    const area = document.getElementById("emojiCelebration");
-    area.style.display = "block";
+    answerInput.value = "";
 
-    for (let i = 0; i < 45; i++) {
+    answerInput.focus();
+}
+
+
+/* POPUP */
+
+function showPopup(title, message) {
+
+    document.getElementById("popupTitle").textContent = title;
+
+    document.getElementById("popupText").textContent = message;
+
+    document.getElementById("popup").classList.remove("hidden");
+
+}
+
+function closePopup() {
+
+    document.getElementById("popup").classList.add("hidden");
+
+    document.getElementById("feedback").textContent = "";
+
+    if (questionNumber === 2) {
+
+        document.getElementById("question").textContent =
+            "Who is the luckiest guy in the world?";
+
+    } else if (questionNumber === 21) {
+
+        document.getElementById("question").textContent =
+            "Who is the luckiest guy in the world?";
+
+    } else if (questionNumber === 3) {
+
+        document.getElementById("question").textContent =
+            "Who loves more?";
+
+    } else if (questionNumber === 4) {
+
+        document.getElementById("question").textContent =
+            "Who is the BOKACHODA?";
+
+    } else if (questionNumber === 5) {
+
+        startLaughingScreen();
+
+        return;
+
+    }
+
+    answerInput.focus();
+
+}
+
+
+/* LAUGHING EMOJIS */
+
+function startLaughingScreen() {
+
+    document.getElementById("intro").classList.add("hidden");
+
+    const laughScreen = document.getElementById("laughScreen");
+
+    laughScreen.classList.remove("hidden");
+
+    let count = 0;
+
+    const emojiInterval = setInterval(() => {
+
         const emoji = document.createElement("div");
-        emoji.className = "emoji";
-        emoji.textContent = ["😂","🤣","😭","💀"][Math.floor(Math.random()*4)];
-        emoji.style.left = Math.random()*100 + "%";
-        emoji.style.animationDelay = Math.random()*2 + "s";
-        area.appendChild(emoji);
-    }
 
-    setTimeout(() => {
-        area.style.display = "none";
-        area.innerHTML = "";
+        emoji.className = "laugh-emoji";
 
-        document.getElementById("intro").classList.add("hidden");
-        document.getElementById("website").style.display = "block";
+        emoji.textContent = "😂";
 
-        window.scrollTo(0,0);
+        emoji.style.left = Math.random() * 100 + "%";
 
-        document.querySelectorAll(".reveal").forEach(el => {
-            el.classList.add("visible");
-        });
+        emoji.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
 
-    },4500);
+        laughScreen.appendChild(emoji);
+
+        setTimeout(() => {
+            emoji.remove();
+        }, 6000);
+
+        count++;
+
+        if (count >= 35) {
+
+            clearInterval(emojiInterval);
+
+            setTimeout(() => {
+
+                laughScreen.classList.add("hidden");
+
+                document.getElementById("mainWebsite").style.display =
+                    "block";
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+                observeSections();
+
+            }, 2500);
+
+        }
+
+    }, 150);
+
 }
+
 
 /* MUSIC */
 
-const music = document.getElementById("music");
+const music = document.getElementById("backgroundMusic");
+
+let musicPlaying = false;
 
 function toggleMusic() {
 
-    const button = document.getElementById("musicButton");
+    if (!musicPlaying) {
 
-    if (music.paused) {
         music.play().then(() => {
-            button.textContent = "♫ MUSIC ON";
+
+            musicPlaying = true;
+
+            document.getElementById("musicButton").textContent =
+                "♫ MUSIC ON";
+
         }).catch(() => {
-            button.textContent = "♫ TAP TO PLAY";
+
+            document.getElementById("musicButton").textContent =
+                "♫ TAP TO PLAY";
+
         });
+
     } else {
+
         music.pause();
-        button.textContent = "♫ PLAY MUSIC";
+
+        musicPlaying = false;
+
+        document.getElementById("musicButton").textContent =
+            "♫ PLAY MUSIC";
+
     }
+
 }
 
-/* LETTER */
 
-function openLetter() {
+/* LAST SURPRISE */
 
-    const envelope = document.getElementById("envelope");
-    const letter = document.getElementById("letter");
+function showLastSurprise() {
 
-    envelope.classList.toggle("open");
+    const surprise = document.getElementById("lastSurprise");
 
-    letter.style.display =
-        letter.style.display === "block" ? "none" : "block";
+    surprise.classList.remove("hidden");
 
-    if (letter.style.display === "block") {
-        setTimeout(() => {
-            letter.scrollIntoView({
-                behavior:"smooth",
-                block:"center"
-            });
-        },200);
-    }
-}
+    surprise.classList.add("fade-in");
 
-/* FINAL SURPRISE */
-
-function showFinalMessage() {
-
-    const message = document.getElementById("finalMessage");
-
-    message.style.display = "block";
-
-    message.scrollIntoView({
-        behavior:"smooth",
-        block:"center"
+    surprise.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
     });
+
 }
+
 
 /* SCROLL REVEALS */
 
-const observer = new IntersectionObserver(entries => {
+function observeSections() {
 
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
     });
 
-},{threshold:0.12});
+    document.querySelectorAll(".reveal").forEach(element => {
 
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
+        observer.observe(element);
+
+    });
+
+}
+
 
 /* FIREWORKS */
 
 const canvas = document.getElementById("fireworks");
+
 const ctx = canvas.getContext("2d");
 
 let particles = [];
-let width = 0;
-let height = 0;
 
 function resizeCanvas() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
 }
 
-window.addEventListener("resize",resizeCanvas);
 resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
 
 class Particle {
 
-    constructor(x,y,color) {
+    constructor(x, y, color) {
+
         this.x = x;
+
         this.y = y;
+
         this.color = color;
-        this.angle = Math.random()*Math.PI*2;
-        this.speed = Math.random()*3+1;
-        this.life = 100;
-        this.size = Math.random()*2+1;
+
+        this.angle = Math.random() * Math.PI * 2;
+
+        this.speed = Math.random() * 4 + 1;
+
+        this.alpha = 1;
+
+        this.decay = Math.random() * 0.015 + 0.008;
+
+        this.radius = Math.random() * 2 + 1;
+
     }
 
     update() {
-        this.x += Math.cos(this.angle)*this.speed;
-        this.y += Math.sin(this.angle)*this.speed;
-        this.speed *= .97;
-        this.life--;
+
+        this.x += Math.cos(this.angle) * this.speed;
+
+        this.y += Math.sin(this.angle) * this.speed;
+
+        this.speed *= 0.98;
+
+        this.alpha -= this.decay;
+
     }
 
     draw() {
-        ctx.globalAlpha = this.life/100;
+
+        ctx.save();
+
+        ctx.globalAlpha = this.alpha;
+
         ctx.fillStyle = this.color;
+
         ctx.beginPath();
-        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.radius,
+            0,
+            Math.PI * 2
+        );
+
         ctx.fill();
+
+        ctx.restore();
+
     }
+
 }
 
 function createFirework() {
 
-    const x = Math.random()*width;
-    const y = Math.random()*height*.65;
+    const x = Math.random() * canvas.width;
+
+    const y = Math.random() * canvas.height * 0.65;
 
     const colors = [
-        "#d9bd83",
-        "#f4ead8",
-        "#b8a6dc",
-        "#e8b9c7"
+        "#d9b978",
+        "#f4ead7",
+        "#c7a2e8",
+        "#9bbce8"
     ];
 
-    const color = colors[Math.floor(Math.random()*colors.length)];
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
 
-    for (let i=0;i<45;i++) {
-        particles.push(new Particle(x,y,color));
+    for (let i = 0; i < 55; i++) {
+
+        particles.push(new Particle(x, y, color));
+
     }
+
 }
 
 function animateFireworks() {
 
-    ctx.clearRect(0,0,width,height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    if (Math.random()<.035) createFirework();
+    particles.forEach((particle, index) => {
 
-    particles.forEach(p => {
-        p.update();
-        p.draw();
+        particle.update();
+
+        particle.draw();
+
+        if (particle.alpha <= 0) {
+
+            particles.splice(index, 1);
+
+        }
+
     });
 
-    particles = particles.filter(p => p.life>0);
-
-    ctx.globalAlpha = 1;
-
     requestAnimationFrame(animateFireworks);
+
 }
+
+setInterval(createFirework, 1400);
 
 animateFireworks();
 
