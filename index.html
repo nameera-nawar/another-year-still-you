@@ -12,7 +12,6 @@
 <style>
 :root {
     --navy: #080e20;
-    --navy-light: #111b35;
     --gold: #d9b978;
     --cream: #f4ead7;
     --muted: #a9a8b4;
@@ -173,6 +172,8 @@ button:hover {
     min-height: 25px;
     font-size: 15px;
 }
+
+/* POPUP */
 
 .popup {
     position: fixed;
@@ -420,8 +421,6 @@ section {
     font-style: italic;
 }
 
-/* QUOTE */
-
 .quote-box {
     border-top: 1px solid rgba(217,185,120,0.4);
     border-bottom: 1px solid rgba(217,185,120,0.4);
@@ -540,23 +539,20 @@ footer {
 
 <button id="musicButton" onclick="toggleMusic()">♫ PLAY MUSIC</button>
 
-<!-- OPENING SCREEN -->
+<!-- OPENING -->
 
 <div id="intro" class="screen">
 
     <div class="intro-box">
 
-        <!-- FIRST MESSAGE -->
         <div id="openingOne" class="intro-message">
             A LITTLE SOMETHING FOR YOU
         </div>
 
-        <!-- SECOND MESSAGE -->
         <div id="openingTwo" class="intro-message hidden">
             But first, answer me something...
         </div>
 
-        <!-- FIRST QUESTION -->
         <div id="questionArea" class="hidden">
 
             <h2 id="question">
@@ -585,17 +581,27 @@ footer {
 <!-- POPUP -->
 
 <div id="popup" class="popup hidden">
+
     <div class="popup-content">
+
         <h2 id="popupTitle"></h2>
+
         <p id="popupText"></p>
+
         <button onclick="closePopup()">CONTINUE</button>
+
     </div>
+
 </div>
 
-<!-- LAUGHING EMOJI SCREEN -->
+<!-- LAUGH SCREEN -->
 
 <div id="laughScreen" class="hidden">
-    <div class="laugh-title">Okay, enough questions. 😂</div>
+
+    <div class="laugh-title">
+        Okay, enough questions. 😂
+    </div>
+
 </div>
 
 <!-- MAIN WEBSITE -->
@@ -611,17 +617,11 @@ footer {
             <span>Still You.</span>
         </h1>
 
-        <p class="hero-subtitle">
-            01 → ∞
-        </p>
+        <p class="hero-subtitle">01 → ∞</p>
 
-        <div class="scroll-hint">
-            SCROLL TO BEGIN ↓
-        </div>
+        <div class="scroll-hint">SCROLL TO BEGIN ↓</div>
 
     </div>
-
-    <!-- INTRODUCTION -->
 
     <section>
         <div class="section-content reveal">
@@ -645,9 +645,7 @@ footer {
 
             <div class="divider"></div>
 
-            <p class="section-text gold">
-                7–8 April 2026
-            </p>
+            <p class="section-text gold">7–8 April 2026</p>
 
             <p class="section-text">
                 The days we first met. A beginning neither of us knew
@@ -656,8 +654,6 @@ footer {
 
         </div>
     </section>
-
-    <!-- TIMELINE -->
 
     <section>
         <div class="section-content reveal">
@@ -711,11 +707,11 @@ footer {
                     <div class="timeline-date">28 MAY 2026 · EID-UL-ADHA</div>
                     <h3>The Balcony Moment</h3>
                     <p>
-                        We couldn't meet that day. But you came all the
-                        way just to see my house and hear my voice.
+                        We couldn't meet that day. But you came outside
+                        just to see my house and hear my voice.
                         <br><br>
-                        And when you called and asked,
                         "তোমার বাসাটা দেখতে এমন কেন?"
+                        <br><br>
                         I rushed to the balcony.
                     </p>
                 </div>
@@ -738,8 +734,8 @@ footer {
                         with my own hands.
                         <br><br>
                         A muffler, made with yarn, and a letter.
-                        I couldn't hand it to you myself, so I arranged
-                        for it to reach you.
+                        I couldn't hand them to you myself, so I arranged
+                        for them to reach you.
                         <br><br>
                         And then came that phone call.
                         Your happy tears, your words, and the way you
@@ -751,8 +747,6 @@ footer {
 
         </div>
     </section>
-
-    <!-- THE LETTER -->
 
     <section>
         <div class="section-content reveal">
@@ -768,23 +762,19 @@ footer {
                 <p>
                     You once told me:
                     <br><br>
-
                     "There is no reason to choose me as a life partner,
                     but I can assure you that if you choose me,
                     you won't regret.
                     <br><br>
-
                     I'm the combination of love and joyfulness,
                     where you never get a chance to get bored of yourself,
                     and every day will be a new starting day,
                     where all efforts and loving things will be the same and...
                     <br><br>
-
                     When I second time see you, I will play games with you.
                     I will mock people with you.
                     Together can do any kind of crime.
                     <br><br>
-
                     Also, most important thing is there will be one plate,
                     one cup and one spoon for us.
                     I think you can understand what I mean."
@@ -806,8 +796,6 @@ footer {
         </div>
     </section>
 
-    <!-- THE SLEEPY CONVERSATION -->
-
     <section>
         <div class="section-content reveal">
 
@@ -818,20 +806,14 @@ footer {
             </h2>
 
             <div class="quote-box">
-
-                <p>
-                    "আমি আমার পাপার উপর অনেক ডিপেন্ডেড।"
-                </p>
-
+                <p>"আমি আমার পাপার উপর অনেক ডিপেন্ডেড।"</p>
             </div>
 
             <div class="quote-box">
-
                 <p>
                     "আমি তুমি তোমার পাপার উপর যেভাবে নির্ভরশীল,
                     আমার উপরও ওভাবেই হইয়ো, পুরোপুরি না হলেও।"
                 </p>
-
             </div>
 
             <p class="section-text">
@@ -844,8 +826,6 @@ footer {
 
         </div>
     </section>
-
-    <!-- ONE PLATE -->
 
     <section>
         <div class="section-content reveal">
@@ -878,8 +858,6 @@ footer {
         </div>
     </section>
 
-    <!-- BALCONY -->
-
     <section>
         <div class="section-content reveal">
 
@@ -905,8 +883,6 @@ footer {
 
         </div>
     </section>
-
-    <!-- MUFFLER -->
 
     <section>
         <div class="section-content reveal">
@@ -948,8 +924,6 @@ footer {
         </div>
     </section>
 
-    <!-- DECEMBER 3 -->
-
     <section>
         <div class="section-content reveal">
 
@@ -977,8 +951,6 @@ footer {
         </div>
     </section>
 
-    <!-- DIGITAL LETTER -->
-
     <section>
         <div class="section-content reveal">
 
@@ -993,16 +965,13 @@ footer {
                 <p>
                     Dear you,
                     <br><br>
-
                     I don't think I could ever fit everything this year
                     meant to me into one letter.
                     <br><br>
-
                     There were conversations, little jokes, unexpected
                     surprises, sleepy calls, moments of missing each other,
                     and memories that I wish I could pause and revisit.
                     <br><br>
-
                     I remember how this all started.
                     I remember the letter you wrote.
                     I remember the balcony.
@@ -1010,22 +979,18 @@ footer {
                     And I remember the day those promises started
                     becoming part of our reality.
                     <br><br>
-
                     I hope we never stop appreciating the little things.
                     The ordinary conversations.
                     The silly jokes.
                     The shared meals.
                     The small gestures that say more than a thousand words.
                     <br><br>
-
                     Thank you for being part of my 2026.
                     Thank you for making so many ordinary days memorable.
                     <br><br>
-
                     And whatever the next year brings,
                     I hope we keep making memories worth remembering.
                     <br><br>
-
                     Here's to everything we've experienced,
                     everything we're still learning,
                     and everything that is yet to come.
@@ -1040,16 +1005,13 @@ footer {
         </div>
     </section>
 
-    <!-- FINAL -->
-
     <section class="final-section">
+
         <div class="section-content reveal">
 
             <div class="section-number">10 — AND THE STORY CONTINUES</div>
 
-            <h2 class="final-title">
-                01 → ∞
-            </h2>
+            <h2 class="final-title">01 → ∞</h2>
 
             <p class="final-text">
                 2026 gave us a beginning.
@@ -1088,13 +1050,12 @@ footer {
 
                 <div class="divider"></div>
 
-                <p class="gold">
-                    Happy New Year. ❤️
-                </p>
+                <p class="gold">Happy New Year. ❤️</p>
 
             </div>
 
         </div>
+
     </section>
 
     <footer>
@@ -1113,8 +1074,6 @@ const questionArea = document.getElementById("questionArea");
 
 function startOpeningSequence() {
 
-    // First message is already visible.
-
     setTimeout(() => {
 
         openingOne.classList.add("fade-out");
@@ -1131,8 +1090,6 @@ function startOpeningSequence() {
 
     }, 3000);
 
-    // Show the first question after another 3 seconds.
-
     setTimeout(() => {
 
         openingTwo.classList.add("fade-out");
@@ -1145,7 +1102,7 @@ function startOpeningSequence() {
             questionArea.classList.remove("hidden");
             questionArea.classList.add("fade-in");
 
-            document.getElementById("answer").focus();
+            answerInput.focus();
 
         }, 900);
 
@@ -1161,6 +1118,8 @@ window.addEventListener("load", startOpeningSequence);
 let questionNumber = 1;
 
 const answerInput = document.getElementById("answer");
+const questionElement = document.getElementById("question");
+const feedback = document.getElementById("feedback");
 
 answerInput.addEventListener("input", function() {
     this.value = this.value.toUpperCase();
@@ -1177,95 +1136,128 @@ function checkAnswer() {
     const answer = answerInput.value.trim().toUpperCase();
 
     if (answer === "") {
-        document.getElementById("feedback").textContent =
-            "You need to type something first.";
+        feedback.textContent = "You need to type something first.";
         return;
     }
+
+    feedback.textContent = "";
+
+    // FIRST QUESTION
 
     if (questionNumber === 1) {
 
         if (answer === "NAMEERA") {
+
+            questionNumber = 2;
 
             showPopup(
                 "DAMN RIGHT. I AM.",
                 "At least you got the first one right."
             );
 
-            questionNumber = 2;
-
         } else {
+
             wrongAnswer();
+            return;
+
         }
 
-    } else if (questionNumber === 2) {
+    }
+
+    // SECOND QUESTION: FIRST ANSWER
+
+    else if (questionNumber === 2) {
 
         if (answer === "MAHI") {
+
+            questionNumber = 21;
 
             showPopup(
                 "NOPE.",
                 "That's what you are to the world. Who is it in Nameera's world?"
             );
 
-            questionNumber = 21;
+        } else {
 
-        } else if (answer === "JANU" && questionNumber === 21) {
+            wrongAnswer();
+            return;
+
+        }
+
+    }
+
+    // SECOND QUESTION: SECOND ANSWER
+
+    else if (questionNumber === 21) {
+
+        if (answer === "JANU") {
+
+            questionNumber = 3;
 
             showPopup(
                 "BINGO!",
                 "Now we're talking."
             );
 
-            questionNumber = 3;
-
-        } else if (answer === "JANU") {
-
-            wrongAnswer();
-
         } else {
 
             wrongAnswer();
+            return;
 
         }
 
-    } else if (questionNumber === 3) {
+    }
+
+    // THIRD QUESTION
+
+    else if (questionNumber === 3) {
+
+        questionNumber = 4;
 
         showPopup(
             "THINK AGAIN.",
             "There's never a winner on this. Who loves more? It is the actions, will, and effort we both put into expressing love and making each other feel loved."
         );
 
-        questionNumber = 4;
+    }
 
-    } else if (questionNumber === 4) {
+    // FOURTH QUESTION
+
+    else if (questionNumber === 4) {
 
         if (answer === "MAHI") {
+
+            questionNumber = 5;
 
             showPopup(
                 "HAHAHAHA! EXACTLY.",
                 "You knew the answer. No further explanation needed. 😂"
             );
 
-            questionNumber = 5;
-
         } else {
 
             wrongAnswer();
+            return;
 
         }
 
     }
 
     answerInput.value = "";
+
 }
+
+
+/* WRONG ANSWER */
 
 function wrongAnswer() {
 
-    document.getElementById("feedback").textContent =
-        "Nope. Try again. 😂";
+    feedback.textContent = "Nope. Try again. 😂";
 
     answerInput.value = "";
 
     answerInput.focus();
+
 }
 
 
@@ -1281,39 +1273,59 @@ function showPopup(title, message) {
 
 }
 
+
 function closePopup() {
 
     document.getElementById("popup").classList.add("hidden");
 
-    document.getElementById("feedback").textContent = "";
+    feedback.textContent = "";
+
+    // FIRST QUESTION COMPLETED
 
     if (questionNumber === 2) {
 
-        document.getElementById("question").textContent =
-            "Who is the luckiest guy in the world?";
+        questionElement.textContent =
+            "Who is the luckiest person alive in the entire world?";
 
-    } else if (questionNumber === 21) {
+    }
 
-        document.getElementById("question").textContent =
-            "Who is the luckiest guy in the world?";
+    // MAHI ANSWERED: KEEP THE SAME QUESTION
 
-    } else if (questionNumber === 3) {
+    else if (questionNumber === 21) {
 
-        document.getElementById("question").textContent =
+        questionElement.textContent =
+            "Who is the luckiest person alive in the entire world?";
+
+    }
+
+    // JANU ANSWERED
+
+    else if (questionNumber === 3) {
+
+        questionElement.textContent =
             "Who loves more?";
 
-    } else if (questionNumber === 4) {
+    }
 
-        document.getElementById("question").textContent =
+    // THIRD QUESTION COMPLETED
+
+    else if (questionNumber === 4) {
+
+        questionElement.textContent =
             "Who is the BOKACHODA?";
 
-    } else if (questionNumber === 5) {
+    }
+
+    // FINAL QUESTION COMPLETED
+
+    else if (questionNumber === 5) {
 
         startLaughingScreen();
-
         return;
 
     }
+
+    answerInput.value = "";
 
     answerInput.focus();
 
@@ -1490,19 +1502,12 @@ class Particle {
     constructor(x, y, color) {
 
         this.x = x;
-
         this.y = y;
-
         this.color = color;
-
         this.angle = Math.random() * Math.PI * 2;
-
         this.speed = Math.random() * 4 + 1;
-
         this.alpha = 1;
-
         this.decay = Math.random() * 0.015 + 0.008;
-
         this.radius = Math.random() * 2 + 1;
 
     }
