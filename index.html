@@ -3,23 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Another Year, Still You</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-/* =====================================
-   GENERAL
-===================================== */
-
 :root {
     --navy: #071326;
-    --navy-light: #10213b;
     --gold: #e6c98a;
     --gold-light: #f6e5bd;
     --white: #fffaf1;
@@ -43,8 +35,7 @@ body {
     overflow-x: hidden;
 }
 
-button,
-input {
+button, input {
     font: inherit;
 }
 
@@ -52,28 +43,34 @@ button {
     cursor: pointer;
 }
 
-/* =====================================
-   FIREWORKS CANVAS
-===================================== */
+/* =================================
+   FIREWORKS — PERMANENT BACKGROUND
+================================= */
 
 #fireworks {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
+    z-index: 1;
     pointer-events: none;
 }
 
-/* =====================================
-   OPENING SCREENS
-===================================== */
+/* Everything is layered above the fireworks.
+   No screen should have an opaque full-screen background. */
+
+#opening,
+#quizScreen,
+#popup,
+#laughScreen {
+    background: rgba(7, 19, 38, 0.22);
+    backdrop-filter: none;
+}
 
 #opening {
     position: fixed;
     inset: 0;
     z-index: 30;
-    background: var(--navy);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -117,16 +114,15 @@ button {
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* =====================================
+/* =================================
    QUESTION SCREEN
-===================================== */
+================================= */
 
 #quizScreen {
     position: fixed;
@@ -136,8 +132,6 @@ button {
     justify-content: center;
     align-items: center;
     padding: 25px;
-    background: rgba(7, 19, 38, 0.88);
-    backdrop-filter: blur(8px);
 }
 
 .quiz-box {
@@ -145,9 +139,11 @@ button {
     max-width: 650px;
     text-align: center;
     padding: 55px 35px;
-    border: 1px solid rgba(230, 201, 138, 0.35);
-    background: rgba(12, 29, 53, 0.94);
-    box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+    border: 1px solid rgba(230, 201, 138, 0.5);
+    background: rgba(12, 29, 53, 0.55);
+    box-shadow: 0 20px 80px rgba(0,0,0,0.25);
+    position: relative;
+    z-index: 21;
 }
 
 .quiz-kicker {
@@ -171,7 +167,7 @@ button {
     padding: 17px 20px;
     text-align: center;
     text-transform: uppercase;
-    background: transparent;
+    background: rgba(7, 19, 38, 0.5);
     border: 1px solid rgba(230, 201, 138, 0.6);
     color: white;
     outline: none;
@@ -208,9 +204,9 @@ button {
     min-height: 18px;
 }
 
-/* =====================================
-   POPUP
-===================================== */
+/* =================================
+   POPUP — TRANSPARENT BACKGROUND
+================================= */
 
 #popup {
     position: fixed;
@@ -220,17 +216,18 @@ button {
     justify-content: center;
     align-items: center;
     padding: 25px;
-    background: rgba(0,0,0,0.75);
-    backdrop-filter: blur(10px);
 }
 
 .popup-box {
     max-width: 530px;
     width: 100%;
-    background: #10213b;
+    background: rgba(16, 33, 59, 0.65);
     border: 1px solid var(--gold);
     text-align: center;
     padding: 55px 35px;
+    position: relative;
+    z-index: 41;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.25);
     animation: popupAppear 0.5s ease;
 }
 
@@ -242,7 +239,7 @@ button {
 }
 
 .popup-message {
-    color: var(--muted);
+    color: var(--white);
     font-size: 15px;
     line-height: 1.9;
 }
@@ -252,16 +249,15 @@ button {
         opacity: 0;
         transform: scale(0.92);
     }
-
     to {
         opacity: 1;
         transform: scale(1);
     }
 }
 
-/* =====================================
-   LAUGHING SCREEN
-===================================== */
+/* =================================
+   LAUGH SCREEN
+================================= */
 
 #laughScreen {
     position: fixed;
@@ -271,7 +267,6 @@ button {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    background: var(--navy);
     text-align: center;
 }
 
@@ -288,18 +283,13 @@ button {
 }
 
 @keyframes laughMove {
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(-15px);
-    }
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px); }
 }
 
-/* =====================================
+/* =================================
    MAIN WEBSITE
-===================================== */
+================================= */
 
 #mainWebsite {
     display: none;
@@ -342,9 +332,7 @@ section {
     font-size: 14px;
 }
 
-/* =====================================
-   MUSIC BUTTON
-===================================== */
+/* MUSIC */
 
 .music-button {
     position: fixed;
@@ -366,9 +354,7 @@ section {
     color: var(--navy);
 }
 
-/* =====================================
-   HERO
-===================================== */
+/* HERO */
 
 .hero {
     min-height: 100vh;
@@ -425,18 +411,9 @@ section {
 }
 
 @keyframes scrollMove {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(8px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
 }
-
-/* =====================================
-   DIVIDERS
-===================================== */
 
 .divider {
     width: 70px;
@@ -446,9 +423,7 @@ section {
     opacity: 0.7;
 }
 
-/* =====================================
-   PHOTO CARDS
-===================================== */
+/* PHOTOS */
 
 .photo-card {
     margin: 55px auto;
@@ -479,9 +454,7 @@ section {
     font-size: 25px;
 }
 
-/* =====================================
-   TIMELINE
-===================================== */
+/* TIMELINE */
 
 .timeline {
     max-width: 850px;
@@ -556,9 +529,7 @@ section {
     line-height: 2;
 }
 
-/* =====================================
-   LETTER QUOTE
-===================================== */
+/* QUOTE */
 
 .quote-section {
     background: rgba(255,255,255,0.025);
@@ -569,7 +540,7 @@ section {
     margin: 55px auto;
     padding: 55px 45px;
     border: 1px solid rgba(230, 201, 138, 0.35);
-    background: rgba(16, 33, 59, 0.7);
+    background: rgba(16, 33, 59, 0.65);
     text-align: center;
 }
 
@@ -594,9 +565,7 @@ section {
     letter-spacing: 2px;
 }
 
-/* =====================================
-   THE LITTLE THINGS
-===================================== */
+/* LITTLE THINGS */
 
 .little-grid {
     display: grid;
@@ -637,9 +606,7 @@ section {
     line-height: 1.9;
 }
 
-/* =====================================
-   LETTER ENVELOPE
-===================================== */
+/* LETTER */
 
 .letter-section {
     text-align: center;
@@ -650,7 +617,7 @@ section {
     margin: 55px auto;
     padding: 65px 45px;
     border: 1px solid var(--gold);
-    background: linear-gradient(145deg, #142944, #0b192e);
+    background: rgba(16, 33, 59, 0.7);
     box-shadow: 0 20px 70px rgba(0,0,0,0.25);
 }
 
@@ -706,9 +673,7 @@ section {
     font-size: 29px;
 }
 
-/* =====================================
-   FINAL SURPRISE
-===================================== */
+/* FINAL SURPRISE */
 
 .final-section {
     min-height: 90vh;
@@ -764,9 +729,7 @@ section {
     line-height: 1.7;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+/* FOOTER */
 
 footer {
     padding: 45px 20px;
@@ -784,9 +747,7 @@ footer span {
     color: var(--gold);
 }
 
-/* =====================================
-   SCROLL REVEAL
-===================================== */
+/* SCROLL REVEALS */
 
 .reveal {
     opacity: 0;
@@ -799,12 +760,9 @@ footer span {
     transform: translateY(0);
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+/* MOBILE */
 
 @media (max-width: 700px) {
-
     section {
         padding: 85px 7%;
     }
@@ -849,16 +807,12 @@ footer span {
         bottom: 15px;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- FIREWORKS -->
-
 <canvas id="fireworks"></canvas>
-
 
 <!-- OPENING -->
 
@@ -870,15 +824,11 @@ footer span {
     </div>
 </div>
 
-
-<!-- QUIZ -->
+<!-- QUESTIONS -->
 
 <div id="quizScreen">
-
     <div class="quiz-box">
-
         <p class="quiz-kicker">AN IMPORTANT LITTLE TEST</p>
-
         <h2 class="quiz-question" id="questionText"></h2>
 
         <input
@@ -895,41 +845,27 @@ footer span {
         </button>
 
         <p class="quiz-error" id="quizError"></p>
-
     </div>
-
 </div>
-
 
 <!-- POPUP -->
 
 <div id="popup">
-
     <div class="popup-box">
-
         <h2 class="popup-title" id="popupTitle"></h2>
-
         <p class="popup-message" id="popupMessage"></p>
-
         <button class="quiz-button" onclick="closePopup()">
             CONTINUE
         </button>
-
     </div>
-
 </div>
-
 
 <!-- LAUGH SCREEN -->
 
 <div id="laughScreen">
-
     <h1 class="laugh-title">HAHAHAHA! 😂</h1>
-
     <p class="laugh-emojis">😂 🤣 😂 🤣 😂</p>
-
 </div>
-
 
 <!-- MUSIC -->
 
@@ -941,18 +877,12 @@ footer span {
     ♪ PLAY MUSIC
 </button>
 
-
 <!-- MAIN WEBSITE -->
 
 <main id="mainWebsite">
 
-
-<!-- HERO -->
-
 <section class="hero">
-
     <div class="hero-content">
-
         <p class="hero-small reveal">A NEW YEAR. ANOTHER CHAPTER.</p>
 
         <h1 class="reveal">
@@ -971,20 +901,12 @@ footer span {
         <div class="scroll-indicator reveal">
             SCROLL TO REMEMBER ↓
         </div>
-
     </div>
-
 </section>
 
-
-<!-- INTRODUCTION -->
-
 <section>
-
     <div class="container reveal">
-
         <p class="section-kicker">A LITTLE COLLECTION</p>
-
         <h2 class="section-title">Our Story.</h2>
 
         <p class="section-description">
@@ -999,20 +921,15 @@ footer span {
         </p>
 
         <div class="divider"></div>
-
     </div>
-
 </section>
-
 
 <!-- TIMELINE -->
 
 <section>
-
     <div class="container">
 
         <p class="section-kicker reveal">CHAPTER BY CHAPTER</p>
-
         <h2 class="section-title reveal">The Beginning of Us.</h2>
 
         <p class="section-description reveal">
@@ -1020,18 +937,11 @@ footer span {
             A whole lot of memories.
         </p>
 
-
         <div class="timeline">
 
-
-            <!-- APRIL 7-8 -->
-
             <div class="timeline-item reveal">
-
                 <p class="timeline-date">7–8 APRIL 2026</p>
-
                 <h3 class="timeline-heading">The Day We Met.</h3>
-
                 <p class="timeline-text">
                     The beginning of something neither of us
                     could have completely imagined.
@@ -1039,35 +949,21 @@ footer span {
                     one of the most important beginnings
                     of our story.
                 </p>
-
             </div>
 
-
-            <!-- APRIL 19 -->
-
             <div class="timeline-item reveal">
-
                 <p class="timeline-date">19 APRIL 2026 · 12:49 AM</p>
-
                 <h3 class="timeline-heading">The Question & Your Answer.</h3>
-
                 <p class="timeline-text">
                     I asked you, "Why should I marry you?"
                     And your answer became something I would
                     want to keep forever.
                 </p>
-
             </div>
 
-
-            <!-- FIRST MOMENTS -->
-
             <div class="timeline-item reveal">
-
                 <p class="timeline-date">APRIL 2026</p>
-
                 <h3 class="timeline-heading">The First Little Moments.</h3>
-
                 <p class="timeline-text">
                     The first time holding hands.
                     The first hug.
@@ -1075,18 +971,11 @@ footer span {
                     else, but will always have their own place
                     in our story.
                 </p>
-
             </div>
 
-
-            <!-- MAY 28 -->
-
             <div class="timeline-item reveal">
-
                 <p class="timeline-date">28 MAY 2026 · EID-UL-ADHA</p>
-
                 <h3 class="timeline-heading">The Balcony.</h3>
-
                 <p class="timeline-text">
                     We couldn't meet that day because of
                     family circumstances.
@@ -1098,18 +987,11 @@ footer span {
                     There you were.
                     Tired, but still there just to see me.
                 </p>
-
             </div>
 
-
-            <!-- JUNE 24 -->
-
             <div class="timeline-item reveal">
-
                 <p class="timeline-date">24 JUNE 2026</p>
-
                 <h3 class="timeline-heading">Our First Fight.</h3>
-
                 <p class="timeline-text">
                     Not every chapter is made of perfect moments.
                     This was our first fight, a little reminder
@@ -1119,18 +1001,11 @@ footer span {
                     <br><br>
                     Even this became a part of our story.
                 </p>
-
             </div>
 
-
-            <!-- DECEMBER 3 -->
-
             <div class="timeline-item reveal">
-
                 <p class="timeline-date">3 DECEMBER 2026</p>
-
                 <h3 class="timeline-heading">A New Beginning.</h3>
-
                 <p class="timeline-text">
                     You got your job.
                     And on that very same day, you arranged
@@ -1141,18 +1016,11 @@ footer span {
                     And you made sure that the things you had
                     promised and wanted for us became real.
                 </p>
-
             </div>
 
-
-            <!-- DECEMBER 13 -->
-
             <div class="timeline-item reveal">
-
                 <p class="timeline-date">13 DECEMBER 2026</p>
-
                 <h3 class="timeline-heading">The Muffler & The Letter.</h3>
-
                 <p class="timeline-text">
                     Before you left for Barisal, I managed
                     to send you something I had made with my
@@ -1165,24 +1033,18 @@ footer span {
                     A little handmade thing became a memory
                     I will always treasure.
                 </p>
-
             </div>
 
         </div>
-
     </div>
-
 </section>
 
-
-<!-- PHOTO MEMORIES -->
+<!-- PHOTOS -->
 
 <section>
-
     <div class="container">
 
         <p class="section-kicker reveal">A FEW MOMENTS WE KEPT</p>
-
         <h2 class="section-title reveal">Captured Memories.</h2>
 
         <p class="section-description reveal">
@@ -1190,117 +1052,64 @@ footer span {
             we can always return to.
         </p>
 
-
         <div class="photo-card reveal">
-
-            <img
-                src="first-meeting.jpg"
-                alt="Our first meeting"
-                loading="lazy"
-                onload="this.classList.add('loaded')"
-            >
-
+            <img src="first-meeting.jpg" alt="Our first meeting"
+                 loading="lazy"
+                 onload="this.classList.add('loaded')">
             <p class="photo-caption">Where it all began.</p>
-
         </div>
 
-
         <div class="photo-card reveal">
-
-            <img
-                src="your-letter.jpg"
-                alt="Your answer to my question"
-                loading="lazy"
-                onload="this.classList.add('loaded')"
-            >
-
+            <img src="your-letter.jpg" alt="Your answer to my question"
+                 loading="lazy"
+                 onload="this.classList.add('loaded')">
             <p class="photo-caption">The answer I wanted to keep.</p>
-
         </div>
 
-
         <div class="photo-card reveal">
-
-            <img
-                src="first-moments.jpg"
-                alt="Our first moments together"
-                loading="lazy"
-                onload="this.classList.add('loaded')"
-            >
-
+            <img src="first-moments.jpg" alt="Our first moments together"
+                 loading="lazy"
+                 onload="this.classList.add('loaded')">
             <p class="photo-caption">The first of many little moments.</p>
-
         </div>
 
-
         <div class="photo-card reveal">
-
-            <img
-                src="balcony.jpg"
-                alt="The balcony memory"
-                loading="lazy"
-                onload="this.classList.add('loaded')"
-            >
-
+            <img src="balcony.jpg" alt="The balcony memory"
+                 loading="lazy"
+                 onload="this.classList.add('loaded')">
             <p class="photo-caption">The night you showed up.</p>
-
         </div>
 
-
         <div class="photo-card reveal">
-
-            <img
-                src="first-fight.jpg"
-                alt="A memory from June"
-                loading="lazy"
-                onload="this.classList.add('loaded')"
-            >
-
+            <img src="first-fight.jpg" alt="A memory from June"
+                 loading="lazy"
+                 onload="this.classList.add('loaded')">
             <p class="photo-caption">Even the imperfect chapters belong to us.</p>
-
         </div>
 
-
         <div class="photo-card reveal">
-
-            <img
-                src="new-beginnings.jpg"
-                alt="A new beginning"
-                loading="lazy"
-                onload="this.classList.add('loaded')"
-            >
-
+            <img src="new-beginnings.jpg" alt="A new beginning"
+                 loading="lazy"
+                 onload="this.classList.add('loaded')">
             <p class="photo-caption">The day things became real.</p>
-
         </div>
 
-
         <div class="photo-card reveal">
-
-            <img
-                src="muffler.jpg"
-                alt="The handmade muffler"
-                loading="lazy"
-                onload="this.classList.add('loaded')"
-            >
-
+            <img src="muffler.jpg" alt="The handmade muffler"
+                 loading="lazy"
+                 onload="this.classList.add('loaded')">
             <p class="photo-caption">Made with time, yarn, and love.</p>
-
         </div>
 
     </div>
-
 </section>
-
 
 <!-- HIS ANSWER -->
 
 <section class="quote-section">
-
     <div class="container">
 
         <p class="section-kicker reveal">19 APRIL 2026 · 12:49 AM</p>
-
         <h2 class="section-title reveal">Your Answer.</h2>
 
         <p class="section-description reveal">
@@ -1308,9 +1117,7 @@ footer span {
             This was what you said.
         </p>
 
-
         <div class="quote-card reveal">
-
             <p class="quote-label">YOUR ANSWER TO MY QUESTION</p>
 
             <p class="quote-text">
@@ -1318,36 +1125,28 @@ footer span {
                 but I can assure you that if you choose me,
                 you won't regret.
                 <br><br>
-
                 I'm the combination of love and joyfulness,
                 where you never get a chance to get bored of yourself,
                 and every day will be a new starting day,
                 where all efforts and loving things will be the same and...
                 <br><br>
-
                 When I second time see you, I will play games with you.
                 I will mock people with you.
                 Together can do any kind of crime.
                 <br><br>
-
                 Also, most important thing is there will be
                 one plate, one cup and one spoon for us.
                 I think you can understand what I mean."
             </p>
 
             <p class="quote-date">19 APRIL 2026 · 12:49 AM</p>
-
         </div>
-
     </div>
-
 </section>
-
 
 <!-- LITTLE THINGS -->
 
 <section>
-
     <div class="container">
 
         <p class="section-kicker reveal">THE LITTLE THINGS</p>
@@ -1360,82 +1159,54 @@ footer span {
             Our own little collection of memories.
         </p>
 
-
         <div class="little-grid">
 
-
             <div class="little-card reveal">
-
                 <div class="little-symbol">01</div>
-
                 <h3 class="little-heading">One Plate.</h3>
-
                 <p class="little-text">
                     One cup. One spoon.
                     You know what that means.
                 </p>
-
             </div>
 
-
             <div class="little-card reveal">
-
                 <div class="little-symbol">♡</div>
-
                 <h3 class="little-heading">The Balcony.</h3>
-
                 <p class="little-text">
                     Sometimes, showing up says everything.
                 </p>
-
             </div>
 
-
             <div class="little-card reveal">
-
                 <div class="little-symbol">∞</div>
-
                 <h3 class="little-heading">The Little Things We Keep.</h3>
-
                 <p class="little-text">
                     Small moments, silly conversations,
                     and memories that stay.
                 </p>
-
             </div>
 
-
         </div>
-
     </div>
-
 </section>
-
 
 <!-- LETTER -->
 
 <section class="letter-section">
-
     <div class="container">
 
         <p class="section-kicker reveal">SOMETHING I WANTED YOU TO READ</p>
-
         <h2 class="section-title reveal">A Little Letter.</h2>
-
 
         <div class="envelope reveal">
 
             <p class="envelope-label">OPEN WHENEVER YOU WANT</p>
-
             <h3 class="envelope-title">For You.</h3>
 
-            <button
-                class="letter-button"
-                onclick="openLetter()"
-            >
+            <button class="letter-button" onclick="openLetter()">
                 OPEN YOUR LETTER
             </button>
-
 
             <div id="letterContent">
 
@@ -1489,18 +1260,13 @@ footer span {
                 </p>
 
             </div>
-
         </div>
-
     </div>
-
 </section>
-
 
 <!-- FINAL SURPRISE -->
 
 <section class="final-section">
-
     <div class="container">
 
         <p class="section-kicker reveal">BEFORE YOU LEAVE</p>
@@ -1515,16 +1281,11 @@ footer span {
             Not quite.
         </p>
 
-        <button
-            class="final-button reveal"
-            onclick="showFinalSurprise()"
-        >
+        <button class="final-button reveal" onclick="showFinalSurprise()">
             WAIT... ONE LAST THING
         </button>
 
-
         <div id="finalReveal">
-
             <p>
                 There's one more surprise waiting for you.
                 <br><br>
@@ -1532,29 +1293,22 @@ footer span {
                 <br><br>
                 But I promise, it's worth the wait. ❤️
             </p>
-
         </div>
 
     </div>
-
 </section>
 
-
 <footer>
-
     <p>ANOTHER YEAR, STILL YOU · <span>2027</span></p>
-
 </footer>
-
 
 </main>
 
-
 <script>
 
-/* =====================================
+/* =================================
    OPENING SEQUENCE
-===================================== */
+================================= */
 
 const opening = document.getElementById("opening");
 const openingContent = document.getElementById("openingContent");
@@ -1568,9 +1322,7 @@ function showOpeningMessage(title, subtitle) {
     `;
 
     openingContent.style.animation = "none";
-
     void openingContent.offsetWidth;
-
     openingContent.style.animation = "openingAppear 1.2s ease forwards";
 }
 
@@ -1579,14 +1331,12 @@ setTimeout(() => {
     opening.classList.add("opening-fade");
 
     setTimeout(() => {
-
         showOpeningMessage(
             "But first, answer me something…",
             "I have a few questions for you."
         );
 
         opening.classList.remove("opening-fade");
-
     }, 1000);
 
 }, 3000);
@@ -1609,111 +1359,71 @@ setTimeout(() => {
 }, 7000);
 
 
-/* =====================================
+/* =================================
    QUESTION SYSTEM
-===================================== */
+================================= */
 
 let currentStage = "question1";
 
 const questions = {
-
-    question1:
-        "Who is the prettiest girl alive in the entire universe?",
-
-    question2:
-        "Who is the luckiest person in the entire world?",
-
-    question3:
-        "Who loves more?",
-
-    question4:
-        "Who is the BOKACHODA?"
-
+    question1: "Who is the prettiest girl alive in the entire universe?",
+    question2: "Who is the luckiest person in the entire world?",
+    question3: "Who loves more?",
+    question4: "Who is the BOKACHODA?"
 };
-
 
 function showQuestion() {
 
     const questionText = document.getElementById("questionText");
-
     const input = document.getElementById("answerInput");
-
     const error = document.getElementById("quizError");
 
     error.textContent = "";
-
     input.value = "";
 
     if (currentStage === "question1") {
         questionText.textContent = questions.question1;
-    }
-
-    else if (
+    } else if (
         currentStage === "question2_mahi" ||
         currentStage === "question2_nameera"
     ) {
         questionText.textContent = questions.question2;
-    }
-
-    else if (currentStage === "question3") {
+    } else if (currentStage === "question3") {
         questionText.textContent = questions.question3;
-    }
-
-    else if (currentStage === "question4") {
+    } else if (currentStage === "question4") {
         questionText.textContent = questions.question4;
     }
 
     setTimeout(() => input.focus(), 100);
-
 }
 
+document.getElementById("answerInput").addEventListener("input", function() {
+    this.value = this.value.toUpperCase();
+});
 
-document.getElementById("answerInput").addEventListener(
-    "input",
-    function() {
-        this.value = this.value.toUpperCase();
+document.getElementById("answerInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkAnswer();
     }
-);
-
-
-document.getElementById("answerInput").addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Enter") {
-            checkAnswer();
-        }
-
-    }
-);
-
+});
 
 function showPopup(title, message) {
 
     document.getElementById("popupTitle").textContent = title;
-
     document.getElementById("popupMessage").textContent = message;
-
     document.getElementById("popup").style.display = "flex";
 
 }
 
-
 function checkAnswer() {
 
-    const answer = document
-        .getElementById("answerInput")
-        .value
-        .trim()
-        .toUpperCase();
-
+    const answer = document.getElementById("answerInput").value.trim().toUpperCase();
     const error = document.getElementById("quizError");
 
     if (!answer) {
         error.textContent = "You need to type something first!";
         return;
     }
-
 
     if (currentStage === "question1") {
 
@@ -1727,15 +1437,11 @@ function checkAnswer() {
             );
 
         } else {
-
             error.textContent = "Think carefully. Try again!";
-
         }
 
         return;
-
     }
-
 
     if (currentStage === "question2_mahi") {
 
@@ -1749,15 +1455,11 @@ function checkAnswer() {
             );
 
         } else {
-
             error.textContent = "Not quite. Try again!";
-
         }
 
         return;
-
     }
-
 
     if (currentStage === "question2_nameera") {
 
@@ -1771,15 +1473,11 @@ function checkAnswer() {
             );
 
         } else {
-
             error.textContent = "One more try!";
-
         }
 
         return;
-
     }
-
 
     if (currentStage === "question3") {
 
@@ -1791,9 +1489,7 @@ function checkAnswer() {
         );
 
         return;
-
     }
-
 
     if (currentStage === "question4") {
 
@@ -1802,25 +1498,15 @@ function checkAnswer() {
             currentStage = "finished";
 
             document.getElementById("quizScreen").style.display = "none";
-
             document.getElementById("popup").style.display = "none";
 
             showLaughScreen();
 
         } else {
-
             error.textContent = "HAHA. You know the answer!";
-
         }
-
     }
-
 }
-
-
-/* =====================================
-   POPUP CONTINUE
-===================================== */
 
 function closePopup() {
 
@@ -1832,13 +1518,12 @@ function closePopup() {
     }
 
     showQuestion();
-
 }
 
 
-/* =====================================
+/* =================================
    LAUGHING SCREEN
-===================================== */
+================================= */
 
 function showLaughScreen() {
 
@@ -1847,22 +1532,16 @@ function showLaughScreen() {
     laughScreen.style.display = "flex";
 
     setTimeout(() => {
-
         laughScreen.style.opacity = "0";
-
         laughScreen.style.transition = "opacity 1s ease";
-
     }, 2200);
-
 
     setTimeout(() => {
 
         laughScreen.style.display = "none";
-
         laughScreen.style.opacity = "1";
 
         document.getElementById("mainWebsite").style.display = "block";
-
         document.getElementById("musicButton").style.display = "block";
 
         window.scrollTo(0, 0);
@@ -1870,38 +1549,32 @@ function showLaughScreen() {
         observeReveals();
 
     }, 3300);
-
 }
 
 
-/* =====================================
+/* =================================
    MUSIC
-===================================== */
+================================= */
 
 const music = document.getElementById("backgroundMusic");
-
 const musicButton = document.getElementById("musicButton");
 
 let musicPlaying = false;
-
 
 function toggleMusic() {
 
     if (!musicPlaying) {
 
-        music.play()
-            .then(() => {
+        music.play().then(() => {
 
-                musicPlaying = true;
+            musicPlaying = true;
+            musicButton.textContent = "♪ MUSIC ON";
 
-                musicButton.textContent = "♪ MUSIC ON";
+        }).catch(() => {
 
-            })
-            .catch(() => {
+            musicButton.textContent = "♪ TRY AGAIN";
 
-                musicButton.textContent = "♪ TRY AGAIN";
-
-            });
+        });
 
     } else {
 
@@ -1912,13 +1585,12 @@ function toggleMusic() {
         musicButton.textContent = "♪ PLAY MUSIC";
 
     }
-
 }
 
 
-/* =====================================
+/* =================================
    LETTER
-===================================== */
+================================= */
 
 function openLetter() {
 
@@ -1942,13 +1614,12 @@ function openLetter() {
         }, 100);
 
     }
-
 }
 
 
-/* =====================================
+/* =================================
    FINAL SURPRISE
-===================================== */
+================================= */
 
 function showFinalSurprise() {
 
@@ -1964,12 +1635,11 @@ function showFinalSurprise() {
 }
 
 
-/* =====================================
+/* =================================
    SCROLL REVEALS
-===================================== */
+================================= */
 
 let revealObserver;
-
 
 function observeReveals() {
 
@@ -2000,24 +1670,22 @@ function observeReveals() {
         }
     );
 
-
     elements.forEach(element => {
-
         revealObserver.observe(element);
-
     });
 
 }
 
 
-/* =====================================
-   CONTINUOUS FIREWORKS SYSTEM
-===================================== */
+/* =================================
+   FIREWORKS ENGINE
+   STARTS ON PAGE LOAD
+   NEVER RESTARTS WHEN SCREENS CHANGE
+================================= */
 
 (() => {
 
     const canvas = document.getElementById("fireworks");
-
     const ctx = canvas.getContext("2d");
 
     let width = 0;
@@ -2027,9 +1695,7 @@ function observeReveals() {
     let particles = [];
 
     let lastLaunch = 0;
-
-    let nextLaunch = 500;
-
+    let nextLaunch = 400;
 
     const colors = [
         "#FFD700",
@@ -2043,57 +1709,35 @@ function observeReveals() {
         "#E6C98A"
     ];
 
-
-    /* RESIZE */
-
     function resizeCanvas() {
 
-        const ratio = Math.min(
-            window.devicePixelRatio || 1,
-            2
-        );
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
 
         width = window.innerWidth;
-
         height = window.innerHeight;
 
         canvas.width = width * ratio;
-
         canvas.height = height * ratio;
 
         canvas.style.width = width + "px";
-
         canvas.style.height = height + "px";
 
-        ctx.setTransform(
-            ratio,
-            0,
-            0,
-            ratio,
-            0,
-            0
-        );
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
     }
 
-
     window.addEventListener("resize", resizeCanvas);
-
     resizeCanvas();
 
-
-    /* PARTICLE */
 
     class Particle {
 
         constructor(x, y, vx, vy, color) {
 
             this.x = x;
-
             this.y = y;
 
             this.vx = vx;
-
             this.vy = vy;
 
             this.color = color;
@@ -2108,23 +1752,19 @@ function observeReveals() {
 
         }
 
-
         update() {
 
             this.vx *= 0.985;
-
             this.vy *= 0.985;
 
             this.vy += this.gravity;
 
             this.x += this.vx;
-
             this.y += this.vy;
 
             this.alpha -= this.decay;
 
         }
-
 
         draw() {
 
@@ -2145,7 +1785,6 @@ function observeReveals() {
             ctx.fillStyle = this.color;
 
             ctx.shadowBlur = 12;
-
             ctx.shadowColor = this.color;
 
             ctx.fill();
@@ -2157,18 +1796,14 @@ function observeReveals() {
     }
 
 
-    /* ROCKET */
-
     class Rocket {
 
         constructor() {
 
             this.x = Math.random() * width;
-
             this.y = height + 10;
 
             this.targetX = Math.random() * width;
-
             this.targetY = Math.random() * height * 0.55 + 40;
 
             this.speed = 5 + Math.random() * 3;
@@ -2179,7 +1814,6 @@ function observeReveals() {
             );
 
             this.vx = Math.cos(angle) * this.speed;
-
             this.vy = Math.sin(angle) * this.speed;
 
             this.color = colors[
@@ -2187,11 +1821,9 @@ function observeReveals() {
             ];
 
             this.trail = [];
-
             this.alive = true;
 
         }
-
 
         update() {
 
@@ -2205,25 +1837,19 @@ function observeReveals() {
             }
 
             this.x += this.vx;
-
             this.y += this.vy;
 
-
             const dx = this.targetX - this.x;
-
             const dy = this.targetY - this.y;
-
 
             if (Math.hypot(dx, dy) < 12) {
 
                 this.explode();
-
                 this.alive = false;
 
             }
 
         }
-
 
         draw() {
 
@@ -2231,43 +1857,24 @@ function observeReveals() {
 
             if (this.trail.length > 1) {
 
-                ctx.moveTo(
-                    this.trail[0].x,
-                    this.trail[0].y
-                );
+                ctx.moveTo(this.trail[0].x, this.trail[0].y);
 
                 for (const point of this.trail) {
-
-                    ctx.lineTo(
-                        point.x,
-                        point.y
-                    );
-
+                    ctx.lineTo(point.x, point.y);
                 }
 
             }
 
             ctx.strokeStyle = this.color;
-
             ctx.lineWidth = 2;
-
             ctx.stroke();
-
 
             ctx.beginPath();
 
-            ctx.arc(
-                this.x,
-                this.y,
-                3,
-                0,
-                Math.PI * 2
-            );
+            ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
 
             ctx.fillStyle = "#FFFFFF";
-
             ctx.shadowBlur = 15;
-
             ctx.shadowColor = this.color;
 
             ctx.fill();
@@ -2276,19 +1883,13 @@ function observeReveals() {
 
         }
 
-
         explode() {
 
             const numberOfParticles = 65;
 
-            for (
-                let i = 0;
-                i < numberOfParticles;
-                i++
-            ) {
+            for (let i = 0; i < numberOfParticles; i++) {
 
-                const angle =
-                    (Math.PI * 2 * i) / numberOfParticles;
+                const angle = (Math.PI * 2 * i) / numberOfParticles;
 
                 const speed = 1.5 + Math.random() * 4;
 
@@ -2311,36 +1912,16 @@ function observeReveals() {
     }
 
 
-    /* LAUNCH */
-
     function launchFirework() {
-
         rockets.push(new Rocket());
-
     }
 
 
-    /* ANIMATION LOOP */
-
     function animate(timestamp) {
 
-        ctx.clearRect(
-            0,
-            0,
-            width,
-            height
-        );
+        ctx.clearRect(0, 0, width, height);
 
-
-        /*
-          CONTINUOUS LAUNCH SYSTEM
-
-          A new rocket launches every
-          450–900 milliseconds.
-
-          This keeps fireworks appearing
-          throughout the entire website.
-        */
+        /* Keep launching regardless of which screen is visible. */
 
         if (timestamp - lastLaunch >= nextLaunch) {
 
@@ -2348,52 +1929,38 @@ function observeReveals() {
 
             lastLaunch = timestamp;
 
-            nextLaunch = 450 + Math.random() * 450;
+            nextLaunch = 400 + Math.random() * 450;
 
         }
 
 
-        /* UPDATE ROCKETS */
+        /* ROCKETS */
 
-        for (
-            let i = rockets.length - 1;
-            i >= 0;
-            i--
-        ) {
+        for (let i = rockets.length - 1; i >= 0; i--) {
 
             const rocket = rockets[i];
 
             rocket.update();
-
             rocket.draw();
 
             if (!rocket.alive) {
-
                 rockets.splice(i, 1);
-
             }
 
         }
 
 
-        /* UPDATE PARTICLES */
+        /* EXPLOSIONS */
 
-        for (
-            let i = particles.length - 1;
-            i >= 0;
-            i--
-        ) {
+        for (let i = particles.length - 1; i >= 0; i--) {
 
             const particle = particles[i];
 
             particle.update();
-
             particle.draw();
 
             if (particle.alpha <= 0) {
-
                 particles.splice(i, 1);
-
             }
 
         }
@@ -2404,16 +1971,12 @@ function observeReveals() {
     }
 
 
-    /* START IMMEDIATELY */
+    /* Launch immediately. */
 
     launchFirework();
-
     launchFirework();
-
-    lastLaunch = 0;
 
     requestAnimationFrame(animate);
-
 
 })();
 
