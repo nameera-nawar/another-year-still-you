@@ -43,9 +43,9 @@ button {
     cursor: pointer;
 }
 
-/* =================================
-   FIREWORKS CANVAS
-================================= */
+/* =====================================
+   FIREWORKS
+===================================== */
 
 #fireworks {
     position: fixed;
@@ -57,9 +57,9 @@ button {
     display: none;
 }
 
-/* =================================
-   OPENING WINDOW
-================================= */
+/* =====================================
+   OPENING ROOM AND NIGHT SKY
+===================================== */
 
 #opening {
     position: fixed;
@@ -69,8 +69,9 @@ button {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #050d1c;
-    transition: opacity 1.5s ease;
+    background: #f0eee8;
+    perspective: 1200px;
+    transition: opacity 1.8s ease;
 }
 
 #opening.opening-exit {
@@ -78,17 +79,20 @@ button {
     pointer-events: none;
 }
 
+/* The night sky behind the window */
+
 .night-sky {
     position: absolute;
     inset: 0;
-    overflow: hidden;
     background:
-        radial-gradient(ellipse at 50% 45%,
-        #1b304f 0%,
-        #101f38 40%,
-        #080f20 75%,
-        #040914 100%);
+        radial-gradient(ellipse at 50% 35%,
+        #203b60 0%,
+        #102541 42%,
+        #08162a 75%,
+        #030914 100%);
 }
+
+/* Stars */
 
 .stars,
 .stars-two,
@@ -135,9 +139,44 @@ button {
     to { opacity: 1; }
 }
 
+/* White room wall */
+
+.room-wall {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+        linear-gradient(90deg,
+            rgba(255,255,255,0.97),
+            rgba(244,243,238,0.97) 15%,
+            rgba(248,247,243,0.97) 50%,
+            rgba(239,238,232,0.97) 85%,
+            rgba(255,255,255,0.97));
+    box-shadow: inset 0 -70px 100px rgba(80,75,65,0.12);
+    transition: opacity 1.8s ease;
+}
+
+/* Subtle wall texture */
+
+.room-wall::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(120,110,95,0.06) 4px
+        );
+}
+
+/* Window scene */
+
 .window-scene {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     width: 100%;
     height: 100%;
     display: flex;
@@ -146,64 +185,72 @@ button {
     justify-content: center;
     text-align: center;
     padding: 20px;
-    transition: transform 1.8s cubic-bezier(.2,.8,.2,1);
-}
-
-.window-scene.zooming {
-    transform: scale(3.5);
+    transition:
+        transform 2.5s cubic-bezier(.2,.75,.25,1),
+        opacity 1.7s ease;
 }
 
 .window-kicker {
-    position: relative;
-    z-index: 3;
-    color: var(--gold);
+    color: #80643e;
     letter-spacing: 6px;
     font-size: 12px;
     margin-bottom: 22px;
+    text-shadow: 0 1px 1px rgba(255,255,255,0.8);
 }
+
+/* Large window */
 
 .window {
     width: min(88vw, 1450px);
-    height: min(78vh, 850px);
+    height: min(76vh, 850px);
     min-height: 350px;
     perspective: 1800px;
     cursor: pointer;
-    filter: drop-shadow(0 0 40px rgba(230, 201, 138, 0.18));
+    filter: drop-shadow(0 15px 35px rgba(0,0,0,0.3));
 }
 
 .window-frame {
+    position: relative;
     width: 100%;
     height: 100%;
-    position: relative;
-    padding: 18px;
-    border: 10px solid #a88651;
-    background: linear-gradient(135deg, #e5c58a, #76552f 45%, #c6a36a);
+    padding: 15px;
+    border: 12px solid #d7d1c5;
+    background: linear-gradient(135deg, #ffffff, #c7c0b2, #eeeae1);
     box-shadow:
-        inset 0 0 0 3px rgba(255,255,255,0.2),
-        0 0 35px rgba(0,0,0,0.5);
+        inset 0 0 0 2px rgba(255,255,255,0.9),
+        0 0 0 3px rgba(110,100,85,0.2),
+        0 12px 30px rgba(0,0,0,0.25);
 }
+
+/* The transparent glass */
 
 .window-glass {
     position: absolute;
-    inset: 18px;
+    inset: 15px;
     overflow: hidden;
-    background:
-        radial-gradient(circle at 75% 25%, rgba(230,201,138,0.18), transparent 20%),
-        linear-gradient(160deg, #152b4c, #09162a 70%);
+    background: rgba(25, 52, 83, 0.12);
+    backdrop-filter: blur(0.4px);
+    border: 2px solid rgba(255,255,255,0.55);
 }
 
-.window-glass::before {
+/* A soft reflection on the glass */
+
+.window-glass::after {
     content: "";
     position: absolute;
     inset: 0;
-    opacity: 0.8;
-    background-image:
-        radial-gradient(2px 2px at 30px 30px, white 50%, transparent 100%),
-        radial-gradient(1px 1px at 90px 80px, white 50%, transparent 100%),
-        radial-gradient(2px 2px at 160px 130px, #e6c98a 50%, transparent 100%),
-        radial-gradient(1px 1px at 220px 45px, white 50%, transparent 100%);
-    background-size: 250px 180px;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            125deg,
+            rgba(255,255,255,0.24),
+            transparent 25%,
+            transparent 70%,
+            rgba(255,255,255,0.10)
+        );
 }
+
+/* Moon */
 
 .window-moon {
     position: absolute;
@@ -213,8 +260,10 @@ button {
     right: 18%;
     border-radius: 50%;
     background: #f6e5bd;
-    box-shadow: 0 0 45px rgba(246,229,189,0.4);
+    box-shadow: 0 0 55px rgba(246,229,189,0.45);
 }
+
+/* Window crossbars */
 
 .window-middle {
     position: absolute;
@@ -222,78 +271,86 @@ button {
     bottom: 0;
     left: 50%;
     width: 12px;
-    background: linear-gradient(90deg, #8c673c, #e6c98a, #8c673c);
     z-index: 5;
     transform: translateX(-50%);
+    background: linear-gradient(90deg, #aaa294, #fff, #aaa294);
     pointer-events: none;
 }
 
-.window-shutter {
+.window-horizontal {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 10px;
+    z-index: 5;
+    transform: translateY(-50%);
+    background: linear-gradient(180deg, #aaa294, #fff, #aaa294);
+    pointer-events: none;
+}
+
+/* Transparent opening glass panels */
+
+.window-panel {
     position: absolute;
     top: 0;
     bottom: 0;
     width: 50%;
     z-index: 4;
-    background: linear-gradient(90deg, #76532e, #c4a16b 45%, #8b653b);
-    border: 5px solid #e6c98a;
-    box-shadow: inset 0 0 15px rgba(0,0,0,0.35);
-    transition: transform 1.8s cubic-bezier(.2,.8,.2,1);
+    background: rgba(160, 190, 215, 0.12);
+    border: 7px solid rgba(255,255,255,0.85);
+    box-shadow:
+        inset 0 0 0 2px rgba(130,150,170,0.25),
+        inset 0 0 25px rgba(255,255,255,0.12);
+    backdrop-filter: blur(0.3px);
+    transition: transform 1.7s cubic-bezier(.2,.8,.2,1);
 }
 
-.left-shutter {
+.left-panel {
     left: 0;
     transform-origin: left center;
 }
 
-.right-shutter {
+.right-panel {
     right: 0;
     transform-origin: right center;
 }
 
-.shutter-lines {
+/* Panel reflection */
+
+.window-panel::after {
+    content: "";
     position: absolute;
-    inset: 15px;
-    background: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent 55px,
-        rgba(45,27,12,0.45) 57px,
-        rgba(45,27,12,0.45) 62px
+    inset: 10px;
+    border: 1px solid rgba(255,255,255,0.38);
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.12),
+        transparent 45%,
+        rgba(255,255,255,0.06)
     );
-    border: 1px solid rgba(255,230,180,0.3);
 }
 
-.shutter-handle {
-    position: absolute;
-    top: 50%;
-    width: 10px;
-    height: 40px;
-    border-radius: 8px;
-    background: #f0d6a0;
-    box-shadow: 0 0 5px rgba(0,0,0,0.5);
-}
-
-.left-shutter .shutter-handle {
-    right: 14px;
-}
-
-.right-shutter .shutter-handle {
-    left: 14px;
-}
-
-#opening.window-open .left-shutter {
+#opening.window-open .left-panel {
     transform: rotateY(-115deg);
 }
 
-#opening.window-open .right-shutter {
+#opening.window-open .right-panel {
     transform: rotateY(115deg);
+}
+
+/* Window opens */
+
+#opening.window-open .window-middle,
+#opening.window-open .window-horizontal {
+    opacity: 0;
 }
 
 .window-instruction {
     position: relative;
     z-index: 3;
     margin-top: 25px;
-    color: var(--gold-light);
+    color: #80643e;
     font-size: 12px;
     letter-spacing: 4px;
     animation: instructionPulse 2s infinite;
@@ -302,7 +359,7 @@ button {
 .window-small-text {
     position: relative;
     z-index: 3;
-    color: rgba(255,255,255,0.6);
+    color: #746e63;
     margin-top: 12px;
     font-size: 12px;
     letter-spacing: 1px;
@@ -311,6 +368,25 @@ button {
 @keyframes instructionPulse {
     0%, 100% { opacity: 0.55; }
     50% { opacity: 1; }
+}
+
+/* Zoom through the window */
+
+.window-scene.zooming {
+    transform: scale(5);
+    opacity: 0;
+}
+
+#opening.sky-transition .room-wall {
+    opacity: 0;
+}
+
+#opening.sky-transition .night-sky {
+    transform: scale(1.4);
+}
+
+.night-sky {
+    transition: transform 2.5s ease;
 }
 
 /* Opening messages */
@@ -325,8 +401,8 @@ button {
     text-align: center;
     padding: 25px;
     opacity: 0;
-    transition: opacity 1s ease;
-    background: rgba(5, 13, 28, 0.15);
+    transition: opacity 1.3s ease;
+    background: rgba(5,13,28,0.12);
 }
 
 #openingMessages.show {
@@ -338,6 +414,8 @@ button {
     font-size: clamp(42px, 7vw, 78px);
     font-weight: 500;
     line-height: 1.2;
+    color: #fffaf1;
+    text-shadow: 0 3px 25px rgba(0,0,0,0.8);
 }
 
 .opening-message-kicker {
@@ -347,9 +425,9 @@ button {
     margin-bottom: 25px;
 }
 
-/* =================================
-   QUIZ SCREEN
-================================= */
+/* =====================================
+   QUIZ
+===================================== */
 
 #quizScreen {
     position: fixed;
@@ -367,8 +445,8 @@ button {
     max-width: 850px;
     text-align: center;
     padding: 55px 35px;
-    border: 1px solid rgba(230, 201, 138, 0.45);
-    background: rgba(5, 12, 25, 0.08);
+    border: 1px solid rgba(230,201,138,0.45);
+    background: rgba(5,12,25,0.08);
     box-shadow: none;
 }
 
@@ -381,11 +459,12 @@ button {
 
 .quiz-question {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(32px, 5vw, 55px);
+    font-size: clamp(32px,5vw,55px);
     font-weight: 500;
     line-height: 1.2;
     margin-bottom: 35px;
-    text-shadow: 0 2px 12px #071326;
+    color: #fffaf1;
+    text-shadow: 0 2px 15px #000;
 }
 
 .quiz-input {
@@ -394,8 +473,8 @@ button {
     padding: 17px 20px;
     text-align: center;
     text-transform: uppercase;
-    background: rgba(7, 19, 38, 0.55);
-    border: 1px solid rgba(230, 201, 138, 0.7);
+    background: rgba(7,19,38,0.8);
+    border: 1px solid rgba(230,201,138,0.8);
     color: white;
     outline: none;
     font-size: 17px;
@@ -403,7 +482,7 @@ button {
 }
 
 .quiz-input::placeholder {
-    color: rgba(255,255,255,0.55);
+    color: rgba(255,255,255,0.7);
 }
 
 .quiz-button {
@@ -425,15 +504,15 @@ button {
 }
 
 .quiz-error {
-    color: #ff9caa;
-    font-size: 12px;
+    color: #ffb4c0;
+    font-size: 13px;
     margin-top: 18px;
     min-height: 18px;
 }
 
-/* =================================
+/* =====================================
    POPUP
-================================= */
+===================================== */
 
 #popup {
     position: fixed;
@@ -450,8 +529,8 @@ button {
     position: relative;
     max-width: 650px;
     width: 100%;
-    background: rgba(5, 12, 25, 0.12);
-    border: 1px solid rgba(230, 201, 138, 0.75);
+    background: rgba(5,12,25,0.12);
+    border: 1px solid rgba(230,201,138,0.75);
     text-align: center;
     padding: 55px 35px;
     box-shadow: none;
@@ -461,17 +540,17 @@ button {
 .popup-title {
     font-family: 'Cormorant Garamond', serif;
     color: var(--gold-light);
-    font-size: clamp(32px, 4vw, 48px);
+    font-size: clamp(32px,4vw,48px);
     line-height: 1.2;
     margin-bottom: 20px;
-    text-shadow: 0 2px 12px #071326;
+    text-shadow: 0 2px 15px #000;
 }
 
 .popup-message {
     color: var(--white);
     font-size: 15px;
     line-height: 1.9;
-    text-shadow: 0 2px 10px #071326;
+    text-shadow: 0 2px 12px #000;
 }
 
 @keyframes popupAppear {
@@ -485,9 +564,9 @@ button {
     }
 }
 
-/* =================================
-   FULL-SCREEN LAUGH SCREEN
-================================= */
+/* =====================================
+   HAHAHA SCREEN
+===================================== */
 
 #laughScreen {
     position: fixed;
@@ -500,8 +579,27 @@ button {
     flex-direction: column;
     text-align: center;
     background:
-        radial-gradient(ellipse at center, #172b49 0%, #071326 70%);
+        radial-gradient(ellipse at center,
+        #243f62 0%,
+        #102541 48%,
+        #050d1b 100%);
     padding: 30px;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+        opacity 1.2s ease,
+        transform 1.5s cubic-bezier(.2,.8,.2,1);
+}
+
+#laughScreen.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#laughScreen.leaving {
+    opacity: 0;
+    transform: scale(0.88);
+    filter: blur(8px);
 }
 
 #laughEmojis {
@@ -513,74 +611,100 @@ button {
 
 .laugh-emoji {
     position: absolute;
-    font-size: clamp(24px, 3vw, 48px);
-    animation: emojiFloat var(--duration) ease-in-out infinite alternate;
+    font-size: clamp(28px,3.5vw,55px);
+    opacity: 0;
+    animation: emojiFly var(--duration) ease-in-out infinite;
     animation-delay: var(--delay);
-    opacity: 0.85;
 }
 
-@keyframes emojiFloat {
-    from {
-        transform: translateY(35px) rotate(-15deg) scale(0.8);
-        opacity: 0.35;
+@keyframes emojiFly {
+    0% {
+        transform: translate3d(-35px, 110vh, 0) rotate(-25deg) scale(0.5);
+        opacity: 0;
     }
-    to {
-        transform: translateY(-45px) rotate(15deg) scale(1.2);
+    15% {
+        opacity: 0.9;
+    }
+    50% {
+        transform: translate3d(35px, 50vh, 0) rotate(15deg) scale(1.2);
         opacity: 1;
+    }
+    85% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translate3d(-20px, -20vh, 0) rotate(35deg) scale(0.8);
+        opacity: 0;
     }
 }
 
 .laugh-content {
     position: relative;
     z-index: 2;
-    max-width: 900px;
-    padding: 35px;
-    animation: laughAppear 1s ease;
+    max-width: 1000px;
+    padding: 45px;
+    animation: laughContentAppear 1.2s cubic-bezier(.2,.8,.2,1);
+    text-shadow: 0 3px 22px rgba(0,0,0,0.65);
 }
 
 .laugh-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 8vw, 100px);
-    color: var(--gold-light);
-    margin-bottom: 25px;
-    text-shadow: 0 0 25px rgba(230,201,138,0.3);
+    font-size: clamp(55px,10vw,115px);
+    color: #fff2d2;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 35px;
+    text-shadow:
+        0 0 25px rgba(230,201,138,0.4),
+        0 4px 20px rgba(0,0,0,0.7);
 }
 
 .laugh-line {
-    font-size: clamp(15px, 2vw, 20px);
+    font-size: clamp(15px,2vw,22px);
     line-height: 2;
-    color: var(--white);
+    color: #fff;
     letter-spacing: 2px;
-    text-transform: uppercase;
+    font-weight: 600;
 }
 
 .laugh-status {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(25px, 4vw, 42px);
-    color: var(--gold);
-    margin-top: 25px;
+    font-size: clamp(29px,4.5vw,48px);
+    color: #f6dca9;
+    margin-top: 30px;
     line-height: 1.4;
+    font-weight: 600;
 }
 
-@keyframes laughAppear {
+@keyframes laughContentAppear {
     from {
         opacity: 0;
-        transform: scale(0.8);
+        transform: translateY(50px) scale(0.85);
     }
     to {
         opacity: 1;
-        transform: scale(1);
+        transform: translateY(0) scale(1);
     }
 }
 
-/* =================================
+/* =====================================
    MAIN WEBSITE
-================================= */
+===================================== */
 
 #mainWebsite {
     display: none;
     position: relative;
     z-index: 2;
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 1.8s ease,
+        transform 1.8s cubic-bezier(.2,.8,.2,1);
+}
+
+#mainWebsite.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 section {
@@ -603,7 +727,7 @@ section {
 
 .section-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(40px, 6vw, 66px);
+    font-size: clamp(40px,6vw,66px);
     text-align: center;
     font-weight: 500;
     margin-bottom: 25px;
@@ -639,7 +763,7 @@ section {
 
 .hero h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(55px, 9vw, 110px);
+    font-size: clamp(55px,9vw,110px);
     font-weight: 400;
     line-height: 1.05;
 }
@@ -673,7 +797,7 @@ section {
 }
 
 @keyframes scrollMove {
-    0%, 100% { transform: translateY(0); }
+    0%,100% { transform: translateY(0); }
     50% { transform: translateY(8px); }
 }
 
@@ -700,7 +824,7 @@ section {
     top: 0;
     bottom: 0;
     width: 1px;
-    background: rgba(230, 201, 138, 0.45);
+    background: rgba(230,201,138,0.45);
     transform: translateX(-50%);
 }
 
@@ -767,7 +891,7 @@ section {
     max-height: 450px;
     object-fit: contain;
     margin-top: 22px;
-    border: 1px solid rgba(230, 201, 138, 0.25);
+    border: 1px solid rgba(230,201,138,0.25);
     padding: 8px;
     background: rgba(255,255,255,0.025);
 }
@@ -782,8 +906,8 @@ section {
     max-width: 800px;
     margin: 55px auto;
     padding: 55px 45px;
-    border: 1px solid rgba(230, 201, 138, 0.35);
-    background: rgba(16, 33, 59, 0.35);
+    border: 1px solid rgba(230,201,138,0.35);
+    background: rgba(16,33,59,0.35);
     text-align: center;
 }
 
@@ -796,7 +920,7 @@ section {
 
 .quote-text {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(21px, 3vw, 29px);
+    font-size: clamp(21px,3vw,29px);
     line-height: 1.8;
     color: var(--white);
 }
@@ -812,14 +936,14 @@ section {
 
 .little-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 25px;
     margin-top: 65px;
 }
 
 .little-card {
     padding: 40px 25px;
-    border: 1px solid rgba(230, 201, 138, 0.25);
+    border: 1px solid rgba(230,201,138,0.25);
     background: rgba(255,255,255,0.035);
     text-align: center;
     transition: 0.4s;
@@ -860,7 +984,7 @@ section {
     margin: 55px auto;
     padding: 65px 45px;
     border: 1px solid var(--gold);
-    background: rgba(16, 33, 59, 0.45);
+    background: rgba(16,33,59,0.45);
 }
 
 .envelope-label {
@@ -897,7 +1021,7 @@ section {
     display: none;
     text-align: left;
     margin-top: 45px;
-    border-top: 1px solid rgba(230, 201, 138, 0.4);
+    border-top: 1px solid rgba(230,201,138,0.4);
     padding-top: 35px;
     animation: openingAppear 1s ease;
 }
@@ -928,7 +1052,7 @@ section {
 
 .final-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(40px, 7vw, 75px);
+    font-size: clamp(40px,7vw,75px);
     font-weight: 500;
     line-height: 1.2;
 }
@@ -976,7 +1100,7 @@ section {
 footer {
     padding: 45px 20px;
     text-align: center;
-    border-top: 1px solid rgba(230, 201, 138, 0.2);
+    border-top: 1px solid rgba(230,201,138,0.2);
 }
 
 footer p {
@@ -985,7 +1109,7 @@ footer p {
     letter-spacing: 3px;
 }
 
-/* SCROLL REVEALS */
+/* REVEALS */
 
 .reveal {
     opacity: 0;
@@ -1012,7 +1136,6 @@ footer p {
 /* MOBILE */
 
 @media (max-width: 700px) {
-
     section {
         padding: 80px 7%;
     }
@@ -1024,7 +1147,7 @@ footer p {
     }
 
     .window-frame {
-        border-width: 6px;
+        border-width: 7px;
         padding: 10px;
     }
 
@@ -1081,6 +1204,16 @@ footer p {
         padding: 15px;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 </style>
 </head>
 
@@ -1088,55 +1221,49 @@ footer p {
 
 <canvas id="fireworks"></canvas>
 
-<!-- =================================
-     FIRST SCREEN: THE WINDOW
-================================= -->
+<!-- =====================================
+     OPENING WINDOW
+===================================== -->
 
 <div id="opening">
 
     <div class="night-sky">
-
         <div class="stars"></div>
         <div class="stars-two"></div>
         <div class="stars-three"></div>
+    </div>
 
-        <div class="window-scene" id="windowScene">
+    <div class="room-wall"></div>
 
-            <p class="window-kicker">A LITTLE SOMETHING FOR YOU</p>
+    <div class="window-scene" id="windowScene">
 
-            <div class="window" id="window" onclick="openWindow()">
+        <p class="window-kicker">A LITTLE SOMETHING FOR YOU</p>
 
-                <div class="window-frame">
+        <div class="window" id="window" onclick="openWindow()">
 
-                    <div class="window-glass">
-                        <div class="window-moon"></div>
-                    </div>
+            <div class="window-frame">
 
-                    <div class="window-shutter left-shutter">
-                        <div class="shutter-lines"></div>
-                        <div class="shutter-handle"></div>
-                    </div>
-
-                    <div class="window-shutter right-shutter">
-                        <div class="shutter-lines"></div>
-                        <div class="shutter-handle"></div>
-                    </div>
-
-                    <div class="window-middle"></div>
-
+                <div class="window-glass">
+                    <div class="window-moon"></div>
                 </div>
+
+                <div class="window-panel left-panel"></div>
+                <div class="window-panel right-panel"></div>
+
+                <div class="window-middle"></div>
+                <div class="window-horizontal"></div>
 
             </div>
 
-            <p class="window-instruction" id="windowInstruction">
-                TAP THE WINDOW AND OPEN IT
-            </p>
-
-            <p class="window-small-text">
-                There's something waiting on the other side.
-            </p>
-
         </div>
+
+        <p class="window-instruction" id="windowInstruction">
+            TAP THE WINDOW AND OPEN IT
+        </p>
+
+        <p class="window-small-text">
+            There's something waiting on the other side.
+        </p>
 
     </div>
 
@@ -1151,9 +1278,9 @@ footer p {
 
 </div>
 
-<!-- =================================
+<!-- =====================================
      QUESTIONS
-================================= -->
+===================================== -->
 
 <div id="quizScreen">
 
@@ -1182,9 +1309,9 @@ footer p {
 
 </div>
 
-<!-- =================================
+<!-- =====================================
      ANSWER POPUP
-================================= -->
+===================================== -->
 
 <div id="popup">
 
@@ -1202,9 +1329,9 @@ footer p {
 
 </div>
 
-<!-- =================================
-     FULL SCREEN LAUGH SCREEN
-================================= -->
+<!-- =====================================
+     HAHAHA SCREEN
+===================================== -->
 
 <div id="laughScreen">
 
@@ -1226,17 +1353,17 @@ footer p {
 
 </div>
 
-<!-- =================================
-     BACKGROUND MUSIC
-================================= -->
+<!-- =====================================
+     MUSIC
+===================================== -->
 
 <audio id="backgroundMusic" loop preload="auto">
     <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<!-- =================================
+<!-- =====================================
      MAIN WEBSITE
-================================= -->
+===================================== -->
 
 <main id="mainWebsite">
 
@@ -1671,7 +1798,7 @@ footer p {
                     There's one more coming your way
                     in a day or two.
                     <br><br>
-                    So, don't think we're done just yet. 🤍
+                    So, don't think we're done just yet. ❤️
                 </p>
 
             </div>
@@ -1688,9 +1815,9 @@ footer p {
 
 <script>
 
-/* =================================
+/* =====================================
    MUSIC
-================================= */
+===================================== */
 
 const music = document.getElementById("backgroundMusic");
 
@@ -1711,9 +1838,9 @@ function startMusic() {
 }
 
 
-/* =================================
-   WINDOW OPENING
-================================= */
+/* =====================================
+   OPEN THE WINDOW
+===================================== */
 
 let windowHasOpened = false;
 
@@ -1731,17 +1858,32 @@ function openWindow() {
     const messages = document.getElementById("openingMessages");
     const messageTitle = document.getElementById("openingMessageTitle");
 
-    opening.classList.add("window-open");
-
-    instruction.textContent = "";
+    /* Start fireworks after the window is clicked */
 
     document.getElementById("fireworks").style.display = "block";
 
     launchFireworks();
 
+    /* Open both glass panels */
+
+    opening.classList.add("window-open");
+
+    instruction.textContent = "";
+
+    /* Give the panels time to swing open */
+
     setTimeout(() => {
+
+        /* Zoom through the open window */
+
         scene.classList.add("zooming");
-    }, 700);
+
+        opening.classList.add("sky-transition");
+
+    }, 850);
+
+
+    /* Show the first message after the zoom */
 
     setTimeout(() => {
 
@@ -1755,7 +1897,10 @@ function openWindow() {
 
         messageTitle.textContent = "A LITTLE SOMETHING FOR YOU";
 
-    }, 2300);
+    }, 3300);
+
+
+    /* Second message */
 
     setTimeout(() => {
 
@@ -1769,7 +1914,10 @@ function openWindow() {
 
         }, 900);
 
-    }, 5300);
+    }, 6000);
+
+
+    /* Start the questions */
 
     setTimeout(() => {
 
@@ -1777,22 +1925,28 @@ function openWindow() {
 
         setTimeout(() => {
 
-            opening.style.display = "none";
+            opening.style.opacity = "0";
 
-            document.getElementById("quizScreen").style.display = "flex";
+            setTimeout(() => {
 
-            showQuestion(0);
+                opening.style.display = "none";
 
-        }, 1000);
+                document.getElementById("quizScreen").style.display = "flex";
 
-    }, 9300);
+                showQuestion(0);
+
+            }, 1200);
+
+        }, 900);
+
+    }, 10000);
 
 }
 
 
-/* =================================
+/* =====================================
    QUESTIONS
-================================= */
+===================================== */
 
 const questions = [
     "Who is the prettiest girl alive in the entire universe?",
@@ -1823,13 +1977,16 @@ function showQuestion(index) {
 
     quizError.textContent = "";
 
-    document.getElementById("quizScreen").style.display = "flex";
     popup.style.display = "none";
+
+    document.getElementById("quizScreen").style.display = "flex";
 
     answerInput.focus();
 
 }
 
+
+/* Auto-uppercase answers */
 
 answerInput.addEventListener("input", function() {
 
@@ -1837,6 +1994,8 @@ answerInput.addEventListener("input", function() {
 
 });
 
+
+/* Enter key submits */
 
 answerInput.addEventListener("keydown", function(event) {
 
@@ -1847,16 +2006,18 @@ answerInput.addEventListener("keydown", function(event) {
 });
 
 
-/* =================================
+/* =====================================
    POPUP
-   HIDE QUIZ COMPLETELY
-================================= */
+===================================== */
 
 function showPopup(title, message, nextQuestion) {
+
+    /* Hide the complete question screen */
 
     document.getElementById("quizScreen").style.display = "none";
 
     popupTitle.textContent = title;
+
     popupMessage.textContent = message;
 
     nextQuestionAfterPopup = nextQuestion;
@@ -1866,9 +2027,9 @@ function showPopup(title, message, nextQuestion) {
 }
 
 
-/* =================================
-   ANSWER CHECKING
-================================= */
+/* =====================================
+   CHECK ANSWERS
+===================================== */
 
 function checkAnswer() {
 
@@ -1891,7 +2052,7 @@ function checkAnswer() {
 
             showPopup(
                 "DAMN RIGHT. I AM.",
-                "I was waiting for you to get that one right. 🤍",
+                "I was waiting for you to get that one right. ❤️",
                 1
             );
 
@@ -1914,7 +2075,7 @@ function checkAnswer() {
 
             showPopup(
                 "THAT'S WHAT YOU ARE TO ME.",
-                "That's what you are to me. 🤍",
+                "That's what you are to me. ❤️",
                 "questionTwoAgain"
             );
 
@@ -1922,7 +2083,7 @@ function checkAnswer() {
 
             showPopup(
                 "YES, CORRECT!",
-                "Because I am nothing without you. 🤍",
+                "Because I am nothing without you. ❤️",
                 2
             );
 
@@ -1985,9 +2146,9 @@ function checkAnswer() {
 }
 
 
-/* =================================
-   CONTINUE BUTTON
-================================= */
+/* =====================================
+   CONTINUE FROM POPUP
+===================================== */
 
 function closePopup() {
 
@@ -2020,9 +2181,9 @@ function closePopup() {
 }
 
 
-/* =================================
-   FULL-SCREEN LAUGH EMOJIS
-================================= */
+/* =====================================
+   HAHAHA EMOJIS
+===================================== */
 
 function createLaughEmojis() {
 
@@ -2030,26 +2191,24 @@ function createLaughEmojis() {
 
     container.innerHTML = "";
 
-    for (let i = 0; i < 65; i++) {
+    for (let i = 0; i < 75; i++) {
 
         const emoji = document.createElement("span");
 
         emoji.className = "laugh-emoji";
 
-        emoji.textContent = "😂";
+        emoji.textContent = "🤣";
 
         emoji.style.left = Math.random() * 100 + "%";
 
-        emoji.style.top = Math.random() * 100 + "%";
-
         emoji.style.setProperty(
             "--duration",
-            (2 + Math.random() * 4) + "s"
+            (5 + Math.random() * 6) + "s"
         );
 
         emoji.style.setProperty(
             "--delay",
-            (Math.random() * 3) + "s"
+            (Math.random() * 5) + "s"
         );
 
         container.appendChild(emoji);
@@ -2059,9 +2218,9 @@ function createLaughEmojis() {
 }
 
 
-/* =================================
-   FINISH QUIZ
-================================= */
+/* =====================================
+   SMOOTH TRANSITION TO MAIN WEBSITE
+===================================== */
 
 function finishQuiz() {
 
@@ -2075,9 +2234,26 @@ function finishQuiz() {
 
     laughScreen.style.display = "flex";
 
+    requestAnimationFrame(() => {
+
+        requestAnimationFrame(() => {
+
+            laughScreen.classList.add("visible");
+
+        });
+
+    });
+
+
+    /* Let the funny screen stay visible */
+
     setTimeout(() => {
 
-        laughScreen.style.display = "none";
+        laughScreen.classList.remove("visible");
+
+        laughScreen.classList.add("leaving");
+
+        /* Prepare the main website underneath */
 
         const mainWebsite = document.getElementById("mainWebsite");
 
@@ -2087,14 +2263,36 @@ function finishQuiz() {
 
         startScrollReveals();
 
+        /* Fade out the laughing screen */
+
+        setTimeout(() => {
+
+            laughScreen.style.display = "none";
+
+            laughScreen.classList.remove("leaving");
+
+            /* Reveal the main website smoothly */
+
+            requestAnimationFrame(() => {
+
+                requestAnimationFrame(() => {
+
+                    mainWebsite.classList.add("visible");
+
+                });
+
+            });
+
+        }, 1400);
+
     }, 6500);
 
 }
 
 
-/* =================================
+/* =====================================
    LETTER
-================================= */
+===================================== */
 
 function openLetter() {
 
@@ -2113,9 +2311,9 @@ function openLetter() {
 }
 
 
-/* =================================
+/* =====================================
    FINAL SURPRISE
-================================= */
+===================================== */
 
 function showFinalReveal() {
 
@@ -2124,9 +2322,9 @@ function showFinalReveal() {
 }
 
 
-/* =================================
+/* =====================================
    SCROLL REVEALS
-================================= */
+===================================== */
 
 function startScrollReveals() {
 
@@ -2137,6 +2335,8 @@ function startScrollReveals() {
             if (entry.isIntersecting) {
 
                 entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
 
             }
 
@@ -2155,9 +2355,9 @@ function startScrollReveals() {
 }
 
 
-/* =================================
+/* =====================================
    PHOTO HANDLING
-================================= */
+===================================== */
 
 document.querySelectorAll(".timeline-photo").forEach(img => {
 
@@ -2172,10 +2372,10 @@ document.querySelectorAll(".timeline-photo").forEach(img => {
 });
 
 
-/* =================================
+/* =====================================
    FIREWORKS
    BURSTS ONLY — NO ROCKETS
-================================= */
+===================================== */
 
 const canvas = document.getElementById("fireworks");
 
@@ -2234,9 +2434,11 @@ class Particle {
     update() {
 
         this.x += this.vx;
+
         this.y += this.vy;
 
         this.vx *= 0.985;
+
         this.vy *= 0.985;
 
         this.vy += this.gravity;
@@ -2272,7 +2474,7 @@ class Particle {
 }
 
 
-/* Circular bursts */
+/* Circular fireworks */
 
 function createBurst(x, y) {
 
@@ -2308,7 +2510,7 @@ function createBurst(x, y) {
 }
 
 
-/* Heart-shaped bursts */
+/* Heart-shaped fireworks */
 
 function createHeartBurst(x, y) {
 
@@ -2384,7 +2586,7 @@ function animateFireworks() {
 animateFireworks();
 
 
-/* Frequent bursts */
+/* Frequent bursts — no rockets or trails */
 
 let fireworksStarted = false;
 
@@ -2426,6 +2628,8 @@ function launchFireworks() {
         );
 
     }
+
+    /* A few bursts at the beginning */
 
     for (let i = 0; i < 5; i++) {
 
