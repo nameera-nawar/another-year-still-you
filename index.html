@@ -139,11 +139,13 @@ button {
     position: relative;
     z-index: 2;
     width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 25px;
+    padding: 20px;
     transition: transform 1.8s cubic-bezier(.2,.8,.2,1);
 }
 
@@ -152,36 +154,38 @@ button {
 }
 
 .window-kicker {
+    position: relative;
+    z-index: 3;
     color: var(--gold);
     letter-spacing: 6px;
-    font-size: 11px;
-    margin-bottom: 35px;
+    font-size: 12px;
+    margin-bottom: 22px;
 }
 
 .window {
-    width: min(390px, 76vw);
-    height: min(490px, 65vh);
-    min-height: 320px;
-    perspective: 1400px;
+    width: min(88vw, 1450px);
+    height: min(78vh, 850px);
+    min-height: 350px;
+    perspective: 1800px;
     cursor: pointer;
-    filter: drop-shadow(0 0 35px rgba(230, 201, 138, 0.15));
+    filter: drop-shadow(0 0 40px rgba(230, 201, 138, 0.18));
 }
 
 .window-frame {
     width: 100%;
     height: 100%;
     position: relative;
-    padding: 15px;
-    border: 8px solid #a88651;
+    padding: 18px;
+    border: 10px solid #a88651;
     background: linear-gradient(135deg, #e5c58a, #76552f 45%, #c6a36a);
     box-shadow:
         inset 0 0 0 3px rgba(255,255,255,0.2),
-        0 0 30px rgba(0,0,0,0.5);
+        0 0 35px rgba(0,0,0,0.5);
 }
 
 .window-glass {
     position: absolute;
-    inset: 15px;
+    inset: 18px;
     overflow: hidden;
     background:
         radial-gradient(circle at 75% 25%, rgba(230,201,138,0.18), transparent 20%),
@@ -192,7 +196,7 @@ button {
     content: "";
     position: absolute;
     inset: 0;
-    opacity: 0.65;
+    opacity: 0.8;
     background-image:
         radial-gradient(2px 2px at 30px 30px, white 50%, transparent 100%),
         radial-gradient(1px 1px at 90px 80px, white 50%, transparent 100%),
@@ -203,13 +207,13 @@ button {
 
 .window-moon {
     position: absolute;
-    width: 65px;
-    height: 65px;
-    top: 18%;
+    width: clamp(55px, 6vw, 95px);
+    height: clamp(55px, 6vw, 95px);
+    top: 15%;
     right: 18%;
     border-radius: 50%;
     background: #f6e5bd;
-    box-shadow: 0 0 35px rgba(246,229,189,0.35);
+    box-shadow: 0 0 45px rgba(246,229,189,0.4);
 }
 
 .window-middle {
@@ -217,7 +221,7 @@ button {
     top: 0;
     bottom: 0;
     left: 50%;
-    width: 9px;
+    width: 12px;
     background: linear-gradient(90deg, #8c673c, #e6c98a, #8c673c);
     z-index: 5;
     transform: translateX(-50%);
@@ -230,10 +234,9 @@ button {
     bottom: 0;
     width: 50%;
     z-index: 4;
-    background:
-        linear-gradient(90deg, #76532e, #c4a16b 45%, #8b653b);
-    border: 4px solid #e6c98a;
-    box-shadow: inset 0 0 12px rgba(0,0,0,0.35);
+    background: linear-gradient(90deg, #76532e, #c4a16b 45%, #8b653b);
+    border: 5px solid #e6c98a;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.35);
     transition: transform 1.8s cubic-bezier(.2,.8,.2,1);
 }
 
@@ -249,7 +252,7 @@ button {
 
 .shutter-lines {
     position: absolute;
-    inset: 12px;
+    inset: 15px;
     background: repeating-linear-gradient(
         to bottom,
         transparent 0,
@@ -263,19 +266,19 @@ button {
 .shutter-handle {
     position: absolute;
     top: 50%;
-    width: 9px;
-    height: 35px;
+    width: 10px;
+    height: 40px;
     border-radius: 8px;
     background: #f0d6a0;
     box-shadow: 0 0 5px rgba(0,0,0,0.5);
 }
 
 .left-shutter .shutter-handle {
-    right: 12px;
+    right: 14px;
 }
 
 .right-shutter .shutter-handle {
-    left: 12px;
+    left: 14px;
 }
 
 #opening.window-open .left-shutter {
@@ -287,7 +290,9 @@ button {
 }
 
 .window-instruction {
-    margin-top: 35px;
+    position: relative;
+    z-index: 3;
+    margin-top: 25px;
     color: var(--gold-light);
     font-size: 12px;
     letter-spacing: 4px;
@@ -295,8 +300,10 @@ button {
 }
 
 .window-small-text {
+    position: relative;
+    z-index: 3;
     color: rgba(255,255,255,0.6);
-    margin-top: 14px;
+    margin-top: 12px;
     font-size: 12px;
     letter-spacing: 1px;
 }
@@ -306,7 +313,7 @@ button {
     50% { opacity: 1; }
 }
 
-/* Opening messages after window */
+/* Opening messages */
 
 #openingMessages {
     display: none;
@@ -341,7 +348,7 @@ button {
 }
 
 /* =================================
-   QUESTIONS
+   QUIZ SCREEN
 ================================= */
 
 #quizScreen {
@@ -352,18 +359,17 @@ button {
     justify-content: center;
     align-items: center;
     padding: 25px;
-    background: transparent !important;
-    backdrop-filter: none !important;
+    background: transparent;
 }
 
 .quiz-box {
     width: 100%;
-    max-width: 650px;
+    max-width: 850px;
     text-align: center;
     padding: 55px 35px;
     border: 1px solid rgba(230, 201, 138, 0.45);
-    background: rgba(5, 12, 25, 0.08) !important;
-    box-shadow: none !important;
+    background: rgba(5, 12, 25, 0.08);
+    box-shadow: none;
 }
 
 .quiz-kicker {
@@ -375,7 +381,7 @@ button {
 
 .quiz-question {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(32px, 5vw, 49px);
+    font-size: clamp(32px, 5vw, 55px);
     font-weight: 500;
     line-height: 1.2;
     margin-bottom: 35px;
@@ -384,11 +390,11 @@ button {
 
 .quiz-input {
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     padding: 17px 20px;
     text-align: center;
     text-transform: uppercase;
-    background: rgba(7, 19, 38, 0.45);
+    background: rgba(7, 19, 38, 0.55);
     border: 1px solid rgba(230, 201, 138, 0.7);
     color: white;
     outline: none;
@@ -426,36 +432,37 @@ button {
 }
 
 /* =================================
-   POPUPS
+   POPUP
 ================================= */
 
 #popup {
     position: fixed;
     inset: 0;
-    z-index: 40;
+    z-index: 50;
     display: none;
     justify-content: center;
     align-items: center;
     padding: 25px;
-    background: transparent !important;
-    backdrop-filter: none !important;
+    background: transparent;
 }
 
 .popup-box {
-    max-width: 530px;
+    position: relative;
+    max-width: 650px;
     width: 100%;
-    background: rgba(5, 12, 25, 0.08) !important;
-    border: 1px solid rgba(230, 201, 138, 0.8);
+    background: rgba(5, 12, 25, 0.12);
+    border: 1px solid rgba(230, 201, 138, 0.75);
     text-align: center;
     padding: 55px 35px;
-    box-shadow: none !important;
+    box-shadow: none;
     animation: popupAppear 0.5s ease;
 }
 
 .popup-title {
     font-family: 'Cormorant Garamond', serif;
     color: var(--gold-light);
-    font-size: 39px;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
     margin-bottom: 20px;
     text-shadow: 0 2px 12px #071326;
 }
@@ -479,37 +486,91 @@ button {
 }
 
 /* =================================
-   FINAL QUIZ SCREEN
+   FULL-SCREEN LAUGH SCREEN
 ================================= */
 
 #laughScreen {
     position: fixed;
     inset: 0;
-    z-index: 25;
+    z-index: 70;
     display: none;
+    overflow: hidden;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     text-align: center;
-    background: transparent;
-    padding: 25px;
+    background:
+        radial-gradient(ellipse at center, #172b49 0%, #071326 70%);
+    padding: 30px;
+}
+
+#laughEmojis {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.laugh-emoji {
+    position: absolute;
+    font-size: clamp(24px, 3vw, 48px);
+    animation: emojiFloat var(--duration) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+    opacity: 0.85;
+}
+
+@keyframes emojiFloat {
+    from {
+        transform: translateY(35px) rotate(-15deg) scale(0.8);
+        opacity: 0.35;
+    }
+    to {
+        transform: translateY(-45px) rotate(15deg) scale(1.2);
+        opacity: 1;
+    }
+}
+
+.laugh-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 35px;
+    animation: laughAppear 1s ease;
 }
 
 .laugh-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(35px, 6vw, 65px);
+    font-size: clamp(48px, 8vw, 100px);
+    color: var(--gold-light);
+    margin-bottom: 25px;
+    text-shadow: 0 0 25px rgba(230,201,138,0.3);
+}
+
+.laugh-line {
+    font-size: clamp(15px, 2vw, 20px);
+    line-height: 2;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.laugh-status {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 4vw, 42px);
     color: var(--gold);
-}
-
-.laugh-emojis {
-    font-size: 35px;
     margin-top: 25px;
-    animation: laughMove 1s infinite alternate;
+    line-height: 1.4;
 }
 
-@keyframes laughMove {
-    from { transform: translateY(0); }
-    to { transform: translateY(-15px); }
+@keyframes laughAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 /* =================================
@@ -556,8 +617,6 @@ section {
     line-height: 2;
     font-size: 14px;
 }
-
-/* HERO */
 
 .hero {
     min-height: 100vh;
@@ -953,8 +1012,24 @@ footer p {
 /* MOBILE */
 
 @media (max-width: 700px) {
+
     section {
         padding: 80px 7%;
+    }
+
+    .window {
+        width: 92vw;
+        height: 65vh;
+        min-height: 300px;
+    }
+
+    .window-frame {
+        border-width: 6px;
+        padding: 10px;
+    }
+
+    .window-glass {
+        inset: 10px;
     }
 
     .timeline::before {
@@ -1000,6 +1075,10 @@ footer p {
     .window-instruction {
         font-size: 10px;
         letter-spacing: 3px;
+    }
+
+    .laugh-content {
+        padding: 15px;
     }
 }
 </style>
@@ -1104,7 +1183,7 @@ footer p {
 </div>
 
 <!-- =================================
-     POPUP
+     ANSWER POPUP
 ================================= -->
 
 <div id="popup">
@@ -1124,14 +1203,26 @@ footer p {
 </div>
 
 <!-- =================================
-     FINAL QUIZ SCREEN
+     FULL SCREEN LAUGH SCREEN
 ================================= -->
 
 <div id="laughScreen">
 
-    <h1 class="laugh-title">HAHAHAHA! 😂</h1>
+    <div id="laughEmojis"></div>
 
-    <p class="laugh-emojis">😂 🤣 😂 🤣 😂</p>
+    <div class="laugh-content">
+
+        <h1 class="laugh-title">HAHAHAHAHAHA!</h1>
+
+        <p class="laugh-line">
+            YEAH, THAT'S A FACT. NO DEBATE. NO APPEAL. CASE CLOSED.
+        </p>
+
+        <p class="laugh-status">
+            You have officially accepted your BOKACHODA status. 🤣
+        </p>
+
+    </div>
 
 </div>
 
@@ -1148,8 +1239,6 @@ footer p {
 ================================= -->
 
 <main id="mainWebsite">
-
-    <!-- HERO -->
 
     <section class="hero">
 
@@ -1179,8 +1268,6 @@ footer p {
         </div>
 
     </section>
-
-    <!-- INTRODUCTION -->
 
     <section>
 
@@ -1238,11 +1325,9 @@ footer p {
                         bigger than either of us could have imagined.
                     </p>
 
-                    <img
-                        src="first-meeting.jpg"
-                        class="timeline-photo"
-                        alt="Our first meeting"
-                    >
+                    <img src="first-meeting.jpg"
+                         class="timeline-photo"
+                         alt="Our first meeting">
 
                 </div>
 
@@ -1259,11 +1344,9 @@ footer p {
                         to become unforgettable.
                     </p>
 
-                    <img
-                        src="first-moments.jpg"
-                        class="timeline-photo"
-                        alt="Our first moments together"
-                    >
+                    <img src="first-moments.jpg"
+                         class="timeline-photo"
+                         alt="Our first moments together">
 
                 </div>
 
@@ -1287,11 +1370,9 @@ footer p {
                         that little moment meant.
                     </p>
 
-                    <img
-                        src="balcony.jpg"
-                        class="timeline-photo"
-                        alt="The balcony memory"
-                    >
+                    <img src="balcony.jpg"
+                         class="timeline-photo"
+                         alt="The balcony memory">
 
                 </div>
 
@@ -1311,11 +1392,9 @@ footer p {
                         Even this became a part of our story.
                     </p>
 
-                    <img
-                        src="first-fight.jpg"
-                        class="timeline-photo"
-                        alt="A memory from June"
-                    >
+                    <img src="first-fight.jpg"
+                         class="timeline-photo"
+                         alt="A memory from June">
 
                 </div>
 
@@ -1340,11 +1419,9 @@ footer p {
                         A day full of new beginnings.
                     </p>
 
-                    <img
-                        src="new-beginnings.jpg"
-                        class="timeline-photo"
-                        alt="New beginnings"
-                    >
+                    <img src="new-beginnings.jpg"
+                         class="timeline-photo"
+                         alt="New beginnings">
 
                 </div>
 
@@ -1594,7 +1671,7 @@ footer p {
                     There's one more coming your way
                     in a day or two.
                     <br><br>
-                    So, don't think we're done just yet. ❤️
+                    So, don't think we're done just yet. 🤍
                 </p>
 
             </div>
@@ -1602,8 +1679,6 @@ footer p {
         </div>
 
     </section>
-
-    <!-- FOOTER -->
 
     <footer>
         <p>ANOTHER YEAR. STILL YOU.</p>
@@ -1615,7 +1690,6 @@ footer p {
 
 /* =================================
    MUSIC
-   STARTS WHEN THE WINDOW IS CLICKED
 ================================= */
 
 const music = document.getElementById("backgroundMusic");
@@ -1628,18 +1702,17 @@ function startMusic() {
 
     if (musicStarted) return;
 
-    musicStarted = true;
-
-    music.play().catch(error => {
+    music.play().then(() => {
+        musicStarted = true;
+    }).catch(error => {
         console.warn("Music playback was blocked:", error);
-        musicStarted = false;
     });
 
 }
 
 
 /* =================================
-   WINDOW OPENING SEQUENCE
+   WINDOW OPENING
 ================================= */
 
 let windowHasOpened = false;
@@ -1660,15 +1733,14 @@ function openWindow() {
 
     opening.classList.add("window-open");
 
-    instruction.textContent = " ";
+    instruction.textContent = "";
 
-    /* Start fireworks after the window opens */
     document.getElementById("fireworks").style.display = "block";
 
+    launchFireworks();
+
     setTimeout(() => {
-
         scene.classList.add("zooming");
-
     }, 700);
 
     setTimeout(() => {
@@ -1685,7 +1757,6 @@ function openWindow() {
 
     }, 2300);
 
-    /* First opening message */
     setTimeout(() => {
 
         messages.classList.remove("show");
@@ -1700,7 +1771,6 @@ function openWindow() {
 
     }, 5300);
 
-    /* Then begin the questions */
     setTimeout(() => {
 
         messages.classList.remove("show");
@@ -1753,6 +1823,9 @@ function showQuestion(index) {
 
     quizError.textContent = "";
 
+    document.getElementById("quizScreen").style.display = "flex";
+    popup.style.display = "none";
+
     answerInput.focus();
 
 }
@@ -1774,10 +1847,16 @@ answerInput.addEventListener("keydown", function(event) {
 });
 
 
+/* =================================
+   POPUP
+   HIDE QUIZ COMPLETELY
+================================= */
+
 function showPopup(title, message, nextQuestion) {
 
-    popupTitle.textContent = title;
+    document.getElementById("quizScreen").style.display = "none";
 
+    popupTitle.textContent = title;
     popupMessage.textContent = message;
 
     nextQuestionAfterPopup = nextQuestion;
@@ -1788,7 +1867,7 @@ function showPopup(title, message, nextQuestion) {
 
 
 /* =================================
-   CHECK ANSWERS
+   ANSWER CHECKING
 ================================= */
 
 function checkAnswer() {
@@ -1812,7 +1891,7 @@ function checkAnswer() {
 
             showPopup(
                 "DAMN RIGHT. I AM.",
-                "I was waiting for you to get that one right. ❤️",
+                "I was waiting for you to get that one right. 🤍",
                 1
             );
 
@@ -1835,7 +1914,7 @@ function checkAnswer() {
 
             showPopup(
                 "THAT'S WHAT YOU ARE TO ME.",
-                "That's what you are to me. ❤️",
+                "That's what you are to me. 🤍",
                 "questionTwoAgain"
             );
 
@@ -1843,7 +1922,7 @@ function checkAnswer() {
 
             showPopup(
                 "YES, CORRECT!",
-                "Because I am nothing without you. ❤️",
+                "Because I am nothing without you. 🤍",
                 2
             );
 
@@ -1907,20 +1986,12 @@ function checkAnswer() {
 
 
 /* =================================
-   POPUP CONTROLS
+   CONTINUE BUTTON
 ================================= */
 
 function closePopup() {
 
     popup.style.display = "none";
-
-    if (nextQuestionAfterPopup === "questionTwoAgain") {
-
-        showQuestion(1);
-
-        return;
-
-    }
 
     if (nextQuestionAfterPopup === "finish") {
 
@@ -1930,9 +2001,58 @@ function closePopup() {
 
     }
 
+    if (nextQuestionAfterPopup === "questionTwoAgain") {
+
+        showQuestion(1);
+
+        return;
+
+    }
+
     if (typeof nextQuestionAfterPopup === "number") {
 
         showQuestion(nextQuestionAfterPopup);
+
+        return;
+
+    }
+
+}
+
+
+/* =================================
+   FULL-SCREEN LAUGH EMOJIS
+================================= */
+
+function createLaughEmojis() {
+
+    const container = document.getElementById("laughEmojis");
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < 65; i++) {
+
+        const emoji = document.createElement("span");
+
+        emoji.className = "laugh-emoji";
+
+        emoji.textContent = "😂";
+
+        emoji.style.left = Math.random() * 100 + "%";
+
+        emoji.style.top = Math.random() * 100 + "%";
+
+        emoji.style.setProperty(
+            "--duration",
+            (2 + Math.random() * 4) + "s"
+        );
+
+        emoji.style.setProperty(
+            "--delay",
+            (Math.random() * 3) + "s"
+        );
+
+        container.appendChild(emoji);
 
     }
 
@@ -1947,7 +2067,11 @@ function finishQuiz() {
 
     document.getElementById("quizScreen").style.display = "none";
 
+    popup.style.display = "none";
+
     const laughScreen = document.getElementById("laughScreen");
+
+    createLaughEmojis();
 
     laughScreen.style.display = "flex";
 
@@ -1963,7 +2087,7 @@ function finishQuiz() {
 
         startScrollReveals();
 
-    }, 3500);
+    }, 6500);
 
 }
 
@@ -2096,21 +2220,13 @@ class Particle {
     constructor(x, y, vx, vy, color, size = 2) {
 
         this.x = x;
-
         this.y = y;
-
         this.vx = vx;
-
         this.vy = vy;
-
         this.color = color;
-
         this.alpha = 1;
-
         this.decay = Math.random() * 0.009 + 0.006;
-
         this.gravity = 0.018;
-
         this.size = size;
 
     }
@@ -2118,11 +2234,9 @@ class Particle {
     update() {
 
         this.x += this.vx;
-
         this.y += this.vy;
 
         this.vx *= 0.985;
-
         this.vy *= 0.985;
 
         this.vy += this.gravity;
@@ -2158,7 +2272,7 @@ class Particle {
 }
 
 
-/* Standard circular firework burst */
+/* Circular bursts */
 
 function createBurst(x, y) {
 
@@ -2194,7 +2308,7 @@ function createBurst(x, y) {
 }
 
 
-/* Heart-shaped firework burst */
+/* Heart-shaped bursts */
 
 function createHeartBurst(x, y) {
 
@@ -2236,7 +2350,7 @@ function createHeartBurst(x, y) {
 }
 
 
-/* Firework animation */
+/* Animation */
 
 function animateFireworks() {
 
@@ -2270,7 +2384,7 @@ function animateFireworks() {
 animateFireworks();
 
 
-/* Frequent bursts at different positions */
+/* Frequent bursts */
 
 let fireworksStarted = false;
 
@@ -2313,8 +2427,6 @@ function launchFireworks() {
 
     }
 
-    /* Several opening bursts */
-
     for (let i = 0; i < 5; i++) {
 
         setTimeout(() => {
@@ -2342,15 +2454,6 @@ function launchFireworks() {
     scheduleBurst();
 
 }
-
-
-/* Start fireworks only after the window is clicked */
-
-document.getElementById("window").addEventListener("click", () => {
-
-    launchFireworks();
-
-});
 
 </script>
 
